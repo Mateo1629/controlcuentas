@@ -1,0 +1,134 @@
+
+> control-dinero-mensual@4.1.1 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: fecha local Ecuador
+ok 1 - fecha local Ecuador
+  ---
+  duration_ms: 29.213241
+  type: 'test'
+  ...
+# Subtest: entrega, alias y cuenta
+ok 2 - entrega, alias y cuenta
+  ---
+  duration_ms: 6.296973
+  type: 'test'
+  ...
+# Subtest: sesiones de dos familiares independientes
+ok 3 - sesiones de dos familiares independientes
+  ---
+  duration_ms: 1.28621
+  type: 'test'
+  ...
+# Subtest: duplicado y cancelación
+ok 4 - duplicado y cancelación
+  ---
+  duration_ms: 1.604771
+  type: 'test'
+  ...
+# Subtest: confirmación duplicada revalida entregas nuevas
+ok 5 - confirmación duplicada revalida entregas nuevas
+  ---
+  duration_ms: 1.323967
+  type: 'test'
+  ...
+# Subtest: idempotencia de evento
+ok 6 - idempotencia de evento
+  ---
+  duration_ms: 0.434856
+  type: 'test'
+  ...
+# Subtest: pago, crédito y segundo pago
+ok 7 - pago, crédito y segundo pago
+  ---
+  duration_ms: 3.28878
+  type: 'test'
+  ...
+# Subtest: abono parcial y anticipo
+ok 8 - abono parcial y anticipo
+  ---
+  duration_ms: 2.171204
+  type: 'test'
+  ...
+# Subtest: pago requiere nueva confirmación cuando cambia cuenta
+ok 9 - pago requiere nueva confirmación cuando cambia cuenta
+  ---
+  duration_ms: 4.079633
+  type: 'test'
+  ...
+# Subtest: permiso denegado
+ok 10 - permiso denegado
+  ---
+  duration_ms: 1.116934
+  type: 'test'
+  ...
+# Subtest: deshacer solo propio y sin pagos
+ok 11 - deshacer solo propio y sin pagos
+  ---
+  duration_ms: 3.233357
+  type: 'test'
+  ...
+# Subtest: migración de rango anterior no paga nuevas entregas retroactivas
+ok 12 - migración de rango anterior no paga nuevas entregas retroactivas
+  ---
+  duration_ms: 1.541465
+  type: 'test'
+  ...
+# Subtest: firma auténtica y rechazo de alteraciones
+ok 13 - firma auténtica y rechazo de alteraciones
+  ---
+  duration_ms: 0.518061
+  type: 'test'
+  ...
+# Subtest: simulación de escrituras concurrentes: una entrega se guarda y otra pide confirmar
+ok 14 - simulación de escrituras concurrentes: una entrega se guarda y otra pide confirmar
+  ---
+  duration_ms: 1.908198
+  type: 'test'
+  ...
+# Subtest: reintentos simultáneos del mismo evento no duplican la entrega
+ok 15 - reintentos simultáneos del mismo evento no duplican la entrega
+  ---
+  duration_ms: 1.124295
+  type: 'test'
+  ...
+# Subtest: frase de pago natural
+ok 16 - frase de pago natural
+  ---
+  duration_ms: 1.419581
+  type: 'test'
+  ...
+# Subtest: métodos de pago, caja y gastos confirmados
+ok 17 - métodos de pago, caja y gastos confirmados
+  ---
+  duration_ms: 3.28186
+  type: 'test'
+  ...
+# Subtest: gastos requieren permiso
+ok 18 - gastos requieren permiso
+  ---
+  duration_ms: 0.342517
+  type: 'test'
+  ...
+# Subtest: papelera y auditoría conservan la entrega
+ok 19 - papelera y auditoría conservan la entrega
+  ---
+  duration_ms: 1.668717
+  type: 'test'
+  ...
+# Subtest: recordatorios respetan saldo a favor y antigüedad
+ok 20 - recordatorios respetan saldo a favor y antigüedad
+  ---
+  duration_ms: 1.768598
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 161.097457
