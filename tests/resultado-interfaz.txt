@@ -1,0 +1,6 @@
+Chromium (HTML real; almacenamiento y API simulados, librerías externas no cargadas).
+Resumen inicial: $151,00 por cobrar; $45,00 cobrado; $8,00 gastos.
+Correctos: registro rápido de dos clientes, confirmación duplicada, papelera, restauración, cierre (fondo 10 + efectivo 45 - gasto 8 = 47), nuevo gasto, aviso de cierre modificado, modo oscuro. Sin errores JS en ese recorrido.
+No es prueba de despliegue, Meta, persistencia física ni Netlify Blobs reales.
+
+V4.1.1: Chromium, 360 px, almacenamiento simulado: lugares antes del resumen, acceso directo, creación de lugar, modo oscuro y listado de clientes verificados. Sin errores JS. Netlify/Meta reales no probados.

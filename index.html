@@ -2,12 +2,13 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Control de Dinero Mensual</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gestión de litros · V4</title>
+
   
   <!-- Enlaces para la PWA -->
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icn.png" type="image/png">
+  <link rel="icon" href="icon.png" type="image/png">
   <meta name="theme-color" content="#000000">
   <!-- Soporte para iOS Safari -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -533,7 +534,48 @@
       background: #dc3545;
       color: #fff;
     }
+    .resumen-cobro {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0;}
+    .resumen-cobro > div {border:1px solid #dce2e5;border-radius:10px;padding:12px 9px;background:#fff;min-width:0;}
+    .resumen-cobro small {display:block;color:#58636b;font-size:12px;margin-bottom:5px;}
+    .resumen-cobro strong {font-size:19px;overflow-wrap:anywhere;}
+    .resumen-cobro .cobrar {background:#eff8f4;border-color:#bcdacf;color:#17664d;}
+    .barra-pagado {background:#f7f9fa;padding:14px;border-radius:12px;gap:12px;}
+    .barra-pagado h3 {margin:0;font-size:17px;}
+    .pago-ayuda {color:#59636b;font-size:12px;margin:0;line-height:1.5;}
+    .pago-campos {display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .pago-campos label {display:flex;flex-direction:column;gap:4px;color:#46525a;font-size:12px;font-weight:bold;min-width:0;}
+    .pago-campos input,.barra-pagado input[type=date] {width:100%;border:1px solid #cbd3d7;border-radius:7px;padding:9px 5px;background:white;min-height:39px;}
+    .pago-preview {background:white;border:1px solid #dce2e5;border-radius:8px;padding:10px;line-height:1.65;font-variant-numeric:tabular-nums;}
+    .pago-preview div {display:flex;justify-content:space-between;gap:8px;}
+    .pago-acciones {display:flex;gap:8px;flex-wrap:wrap;}
+    .pago-acciones button {flex:1;min-height:42px;}
+    .barra-pagado button:disabled {opacity:.45;cursor:not-allowed;}
+    .historial-pago {background:white;border:1px solid #dce2e5;border-radius:9px;padding:10px;display:grid;gap:6px;}
+    .historial-pago summary {cursor:pointer;font-weight:bold;}
+    .historial-pago .detalle-pago {font-size:12px;color:#46525a;line-height:1.6;margin:8px 0;}
+    .historial-pago .anular {background:white;color:#a32736;border:1px solid #e4b9be;}
+    .historial-pago.anulado {opacity:.65;}
+    #listaRangosPagados {display:grid;gap:8px;}
+    @media(max-width:380px){.resumen-cobro strong{font-size:16px}.resumen-cobro small{font-size:11px}.barra-pagado{padding:10px}}
+  
+    .app-nav{display:flex;gap:8px;justify-content:space-between;margin:0 0 16px}.app-nav button{flex:1;background:#35465a;min-width:0}.app-nav button:last-child{flex:0 0 auto}
+    .panel-clientes{margin:12px 0}.panel-clientes h2{font-size:19px;margin:0 0 10px}.cliente-card{display:grid;grid-template-columns:1fr auto;gap:5px 12px;border:1px solid #dce2e5;border-radius:10px;padding:12px;margin:8px 0;background:#fff;align-items:center}.cliente-card strong{overflow-wrap:anywhere}.cliente-card small{color:#59636b}.cliente-card button{grid-column:2;grid-row:1 / span 2;min-width:0;background:#35465a}.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.filtros label{flex:1 1 105px;font-size:12px;display:grid;gap:4px}.filtros input,.filtros select{width:100%;min-width:0;padding:8px;border:1px solid #cbd3d7;border-radius:7px;background:white;color:inherit}.filtros button{flex:0 0 auto;align-self:end;min-width:0;background:#59636b}.filtro-info{font-size:12px;color:#59636b;margin:5px 0}.precio-fila{display:block;margin:5px auto 0;font-size:11px;min-width:0;padding:4px 6px;background:#e9ecef;color:#35465a;flex-grow:0}.abono-fila{display:block;font-size:11px;color:#986000;margin-top:5px}.pago-recibo{background:#35465a;margin:4px 6px 4px 0}.historial-pago[hidden],tr[hidden]{display:none!important}.recibo-dialog{border:1px solid #dce2e5;border-radius:12px;padding:16px;max-width:min(420px,92vw);width:100%;background:#fff;color:#17212a}.recibo-dialog::backdrop{background:#0008}.recibo-dialog pre{white-space:pre-wrap;font:14px/1.6 Arial;overflow-wrap:anywhere}.recibo-dialog .pago-acciones{margin-top:12px}
+    body.oscuro{background:#10151c;color:#e6edf4;color-scheme:dark}body.oscuro .container,body.oscuro .cliente-card,body.oscuro .historial-pago,body.oscuro .pago-preview,body.oscuro .resumen-cobro>div,body.oscuro .recibo-dialog,body.oscuro .panel-backups-auto,body.oscuro .dropdown-lugares,body.oscuro .selector-lugar-boton,body.oscuro .input-precio-global{background:#1b2530;color:#e6edf4;border-color:#3a4958}body.oscuro .barra-pagado,body.oscuro th,body.oscuro .separador-mes,body.oscuro .panel-backups-header{background:#233140;color:#e6edf4;border-color:#3a4958}body.oscuro input,body.oscuro select{background:#111b25!important;color:#e6edf4;border:1px solid #455568}body.oscuro td,body.oscuro th,body.oscuro .table-responsive{border-color:#3a4958}body.oscuro small,body.oscuro .pago-ayuda,body.oscuro .pago-campos label,body.oscuro .detalle-pago,body.oscuro .filtro-info{color:#b8c5d1}body.oscuro .resumen-cobro .cobrar{background:#16382f;color:#a7e5cf}body.oscuro .abono-fila{color:#ffd28a}body.oscuro .dropdown-lugares .item-lugar:hover,body.oscuro .dropdown-lugares .item-lugar.activo{background:#30445a}body.oscuro #reporteExportar{color:#222;color-scheme:light}body.oscuro #reporteExportar th,body.oscuro #reporteExportar td{color:#222;border-color:#aaa}body.oscuro #reporteExportar th{background:#f0f0f0}
   </style>
+<style id="estilos-v4">
+:root{--v4-bg:#f1f5f7;--v4-card:#fff;--v4-text:#182c35;--v4-muted:#617480;--v4-line:#dce5e9;--v4-main:#106d63;--v4-soft:#e5f4ef;--v4-warn:#a15b16}body.oscuro{--v4-bg:#10171e;--v4-card:#1b2530;--v4-text:#e7edf2;--v4-muted:#adbac5;--v4-line:#3a4958;--v4-main:#288b79;--v4-soft:#173b35;--v4-warn:#ffcb8c}body{background:var(--v4-bg);color:var(--v4-text);padding:16px;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif} .container{max-width:1040px;background:var(--v4-card);padding:24px;box-shadow:0 6px 32px #152c3810;overflow:visible;border:1px solid var(--v4-line);border-radius:18px} .v4-header{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}.v4-brand{display:flex;align-items:center;gap:12px}.v4-logo{width:46px;height:46px;background:var(--v4-main);color:#fff;border-radius:14px;display:grid;place-items:center;font-size:25px}.v4-header h1{font-size:23px;margin:0;text-align:left;letter-spacing:-.6px}.v4-muted,.v4-header small{font-size:12px;color:var(--v4-muted)}.v4-header button,.v4-nav button{background:transparent;color:var(--v4-text);border:1px solid var(--v4-line);flex:0 0 auto;min-width:0}.v4-nav{display:flex;gap:6px;overflow:auto;padding:4px 0 13px;border-bottom:1px solid var(--v4-line);margin-bottom:22px}.v4-nav button{white-space:nowrap;padding:9px 13px;font-size:13px}.v4-nav button[aria-current=true]{background:var(--v4-main);color:white;border-color:transparent}.v4-title{margin:0 0 4px;font-size:22px;letter-spacing:-.4px}.v4-sub{color:var(--v4-muted);font-size:13px;margin:0 0 18px}.v4-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.v4-stat,.v4-tile,.v4-panel{border:1px solid var(--v4-line);border-radius:13px;padding:15px;background:var(--v4-card);min-width:0}.v4-stat:first-child{background:var(--v4-soft)}.v4-stat span{display:block;font-size:12px;color:var(--v4-muted);margin-bottom:8px}.v4-stat strong{font-size:clamp(19px,3vw,28px);letter-spacing:-.8px;overflow-wrap:anywhere}.v4-stat small{display:block;margin-top:6px;color:var(--v4-muted);font-size:11px}.v4-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 22px}.v4-tile{cursor:pointer;text-align:left;color:var(--v4-text);min-height:76px;min-width:0;font-weight:650;display:flex;gap:10px;align-items:center}.v4-tile span{display:grid;place-items:center;background:var(--v4-soft);color:var(--v4-text);height:35px;width:35px;flex:none;border-radius:10px;font-size:19px}.v4-tile:hover{border-color:var(--v4-main)}.v4-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.v4-panel h3{margin:0 0 12px;font-size:16px}.v4-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--v4-line);font-size:13px;overflow-wrap:anywhere}.v4-row:first-child{border:0}.v4-row small{display:block;color:var(--v4-muted);margin-top:4px;font-size:11px}.v4-row button{flex:0 0 auto;min-width:0;background:var(--v4-main);font-size:12px}.v4-section[hidden],#panelClientes[hidden]{display:none!important}.v4-form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}.v4-form label{display:grid;gap:5px;font-size:12px;font-weight:600;flex:1 1 120px;min-width:0}.v4-form input,.v4-form select,.v4-input{width:100%;min-width:0;padding:10px;border:1px solid var(--v4-line);background:var(--v4-card);color:var(--v4-text);border-radius:8px;text-align:left;font-size:14px}.v4-form button,.v4-primary{background:var(--v4-main);min-width:0;flex:0 0 auto}.v4-secondary{background:transparent;color:var(--v4-text);border:1px solid var(--v4-line);min-width:0}.v4-notice{padding:10px 12px;background:var(--v4-soft);border-radius:8px;font-size:12px;line-height:1.5}.v4-warning{color:var(--v4-warn)}.v4-list{margin:12px 0}.v4-list details{padding:10px 0;border-bottom:1px solid var(--v4-line)}.v4-list pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.v4-settings button{margin:4px;min-width:0}.v4-settings .controls{margin:0}.v4-settings .panel-exportar-importar{flex-wrap:wrap;max-width:none}.v4-settings .panel-exportar-importar button{opacity:1;font-size:13px;padding:9px}.v4-settings #panelBackupsAuto{max-width:none}.v4-section .table-responsive{margin-bottom:12px}.v4-section table{min-width:0}.v4-section th,.v4-section td{text-align:left}.v4-section td:last-child{text-align:right}.v4-status{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--v4-muted)}#estadoNube{position:static!important;width:12px!important;height:12px!important;font-size:0!important;box-shadow:none!important}.v4-badge{font-size:10px;color:var(--v4-main);font-weight:700;letter-spacing:.7px}.v4-account-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.v4-account-head button{flex:0 0 auto;min-width:0}.v4-section h2{margin-top:0}button:disabled{opacity:.45;cursor:not-allowed} @media(max-width:620px){body{padding:8px}.container{padding:14px;border-radius:14px}.v4-header h1{font-size:19px}.v4-logo{width:38px;height:38px}.v4-header{gap:6px}.v4-header small{font-size:10px}.v4-grid{gap:7px}.v4-stat{padding:10px}.v4-stat strong{font-size:18px}.v4-stat span{font-size:11px}.v4-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v4-tile{padding:11px;min-height:65px;font-size:13px}.v4-columns{grid-template-columns:1fr}.v4-nav{margin-bottom:15px}.v4-title{font-size:20px}.v4-form button{flex:1 1 auto}.v4-header button{padding:7px 9px;font-size:12px}.v4-stat small{font-size:10px}.v4-status{max-width:100px}.controls button{min-width:90px}}
+
+@media(max-width:620px){.v4-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.v4-nav button{padding:8px 5px;min-width:0}.v4-header h1{font-size:19px}.v4-header small{line-height:1.3;display:block}.v4-logo{flex:none}}
+
+/* V4.1 — navegación compacta, estilos integrados también en el HTML */
+.v4-nav svg{width:21px;height:21px;flex:none}.v4-nav button{display:flex;align-items:center;justify-content:center;gap:7px}.v4-header #btnTema{width:40px;height:40px;padding:0;font-size:23px;line-height:1;flex:none;border-radius:12px}.v4-header .v4-status{margin-left:auto}.v4-actions{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 18px}.v4-actions .v4-tile{min-height:55px}.v4-actions .v4-tile:first-child{background:var(--v4-main);color:#fff;border-color:var(--v4-main)}.v4-actions .v4-tile:first-child span{background:#ffffff26;color:#fff}.v4-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.v4-panel-head h3{margin:0}.v4-link{min-width:0;flex:none;padding:8px 0;color:var(--v4-main);background:none;font-size:12px;font-weight:650}.v4-more-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.v4-more-list button{display:flex;align-items:center;text-align:left;gap:12px;padding:14px;background:var(--v4-card);color:var(--v4-text);border:1px solid var(--v4-line);min-width:0}.v4-more-list small{display:block;color:var(--v4-muted);font-size:11px;font-weight:400;margin-top:4px}.v4-more-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--v4-soft);font-size:21px;flex:none}.v4-chevron{margin-left:auto;font-size:23px;color:var(--v4-muted)}.v4-home-title{margin-top:4px;margin-bottom:12px}.v4-status #v4EstadoTexto{white-space:nowrap}.v4-demo-banner{background:var(--v4-soft);color:var(--v4-text);border-radius:8px;font-size:12px;padding:8px 10px;margin:0 0 12px;line-height:1.4}
+@media(max-width:620px){body{padding:0 0 calc(76px + env(safe-area-inset-bottom,0px));background:var(--v4-bg)}.container{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;padding:12px 13px 16px;min-height:calc(100dvh - 76px);background:var(--v4-bg)}.v4-header{margin:0 0 12px;gap:7px}.v4-brand{gap:7px;min-width:0}.v4-logo{width:32px;height:32px;border-radius:10px;font-size:21px}.v4-header h1{font-size:clamp(16px,5vw,20px);white-space:nowrap}.v4-header small{display:none}.v4-header #btnTema{width:35px;height:35px;font-size:21px}.v4-status{font-size:10px;gap:4px;flex-shrink:0}.v4-status #v4EstadoTexto{max-width:76px;overflow:hidden;text-overflow:ellipsis}.v4-nav{position:fixed;z-index:1000;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));margin:0;border:0;border-top:1px solid var(--v4-line);background:var(--v4-card);box-shadow:0 -4px 18px #0000000b}.v4-nav button{display:flex;flex-direction:column;gap:3px;min-height:51px;font-size:10px;border:0;background:transparent;color:var(--v4-muted);padding:4px 0;border-radius:10px;min-width:0}.v4-nav button[aria-current=true]{color:var(--v4-main);background:var(--v4-soft)}.v4-nav svg{width:22px;height:22px}.v4-grid{grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--v4-line);border-radius:14px;overflow:hidden;background:var(--v4-card)}.v4-stat{border:0;border-radius:0;padding:11px 13px}.v4-stat:first-child{grid-column:1/-1;padding:14px 13px;border-bottom:1px solid var(--v4-line)}.v4-stat:first-child strong{font-size:32px;letter-spacing:-1.2px}.v4-stat:nth-child(2){border-right:1px solid var(--v4-line)}.v4-stat span{font-size:11px;margin-bottom:4px}.v4-stat strong{font-size:21px}.v4-stat small{margin-top:3px;font-size:10px}.v4-home-title{font-size:18px;margin:4px 0 9px}.v4-badge{font-size:10px}.v4-actions{gap:8px;margin:10px 0 14px}.v4-tile{min-height:48px!important;padding:8px;font-size:12px;gap:6px}.v4-tile span{height:27px;width:27px;font-size:18px;border-radius:7px}.v4-panel{padding:12px}.v4-panel h3{font-size:14px}.v4-columns{gap:10px}.v4-row{padding:8px 0;font-size:12px}.v4-row small{font-size:11px}.v4-more-list{grid-template-columns:1fr;gap:7px}.v4-more-list button{padding:11px}.v4-title{font-size:19px}.v4-sub{margin-bottom:12px}.v4-form{gap:8px}.v4-form label{flex-basis:110px}.v4-form input,.v4-form select{font-size:16px}.v4-lote label:first-child{flex:2 1 120px}.v4-lote label:nth-child(2){flex:1 1 65px}.v4-lote button{flex:0 0 auto}.v4-section,.v4-account-head{min-width:0}.v4-section #v4CajaResumen{overflow:auto}.v4-settings .panel-exportar-importar{display:grid;grid-template-columns:1fr 1fr;gap:6px}.v4-settings .panel-exportar-importar button{margin:0;min-height:40px;white-space:normal}.v4-settings .v4-form button{white-space:normal}.v4-status #estadoNube{width:9px!important;height:9px!important}.v4-demo-banner{font-size:11px;padding:6px 9px;margin-bottom:9px}.v4-section button:focus-visible,.v4-nav button:focus-visible{outline:2px solid var(--v4-main);outline-offset:2px}}
+@media(max-width:350px){.v4-logo{display:none}.v4-header .v4-status{font-size:9px}.v4-header h1{font-size:17px}.v4-nav button{font-size:9px}.v4-tile{font-size:11px}.v4-tile span{width:23px;height:23px}}
+
+/* V4.1.1: accesos directos a lugares antes del resumen */
+.v4-home-places{margin:0 0 16px}.v4-home-places .v4-panel-head{margin-bottom:9px}.v4-home-places h2{margin:0;font-size:19px}.v4-home-place-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:7px}.v4-home-place-grid .v4-place-button{display:flex;align-items:center;gap:8px;text-align:left;min-width:0;min-height:43px;padding:9px 10px;border:1px solid var(--v4-line);border-radius:10px;background:var(--v4-card);color:var(--v4-text);font-size:13px;font-weight:600}.v4-place-button .v4-place-dot{width:9px;height:9px;flex:none;border-radius:50%;background:var(--v4-main)}.v4-place-button .v4-place-name{min-width:0;overflow-wrap:anywhere;flex:1}.v4-place-button .v4-chevron{color:var(--v4-muted);font-size:18px;line-height:1}.v4-home-places .v4-link{min-width:0;flex:0 0 auto}.v4-home-place-grid .v4-place-button:hover{border-color:var(--v4-main);background:var(--v4-soft)}#panelClientes .resumen-cobro{margin-top:14px}@media(max-width:620px){.v4-home-places{margin-bottom:13px}.v4-home-places h2{font-size:18px}.v4-home-place-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.v4-home-place-grid .v4-place-button{min-height:42px;padding:7px 9px;font-size:12px}.v4-home-places .v4-panel-head{margin-bottom:7px}}
+
+</style>
 </head>
 <body>
 
@@ -542,8 +584,20 @@
 
 <div class="container">
 
-  <h1>Control de Dinero</h1>
+  <header class="v4-header"><div class="v4-brand"><span class="v4-logo" aria-hidden="true">◈</span><div><h1>Gestión de litros</h1><small>Control de entregas y cobros · V4.1.1</small></div></div><div class="v4-status"><span id="v4EstadoTexto">Nube</span><span id="v4NubeSlot"></span></div><button id="btnTema" onclick="alternarTema()" aria-pressed="false" title="Cambiar tema" aria-label="Activar modo oscuro">☾</button></header>
+  <nav class="v4-nav" aria-label="Navegación principal"><button data-v4="inicio" onclick="v4Ir('inicio')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/></svg><span>Inicio</span></button><button data-v4="registro" onclick="v4Ir('registro')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 4-7 8-7 12a7 7 0 0 0 14 0c0-4-4-8-7-12z"/></svg><span>Entregas</span></button><button id="btnPanel" data-v4="clientes" onclick="v4Ir('clientes')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/></svg><span>Clientes</span></button><button data-v4="caja" onclick="v4Ir('caja')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-5 5h2"/></svg><span>Caja</span></button><button data-v4="mas" onclick="v4Ir('mas')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Más</span></button></nav>
+  <p id="avisoSync" role="status" hidden style="padding:10px;border:1px solid #e2a23a;border-radius:8px;font-size:13px"></p>
+  <section id="panelClientes" class="panel-clientes v4-section" hidden><div class="v4-account-head"><h2>Clientes</h2><button class="v4-primary" onclick="crearLugar();v4Ir('cuenta')">+ Nuevo cliente</button></div><div class="filtros"><label>Buscar cliente<input id="buscarCliente" type="search" placeholder="Nombre" oninput="renderPanelClientes()"></label><label>Estado<select id="estadoCliente" onchange="renderPanelClientes()"><option value="todos">Todos</option><option value="deuda">Con deuda</option><option value="credito">Con saldo a favor</option><option value="aldia">Al día</option></select></label></div><div id="listaClientes"></div><div class="resumen-cobro"><div><small>Por cobrar</small><strong id="panelDeuda">$0,00</strong></div><div><small>Saldo a favor neto</small><strong id="panelCredito">$0,00</strong></div><div><small>Clientes</small><strong id="panelCantidad">0</strong></div></div></section>
 
+  <section id="v4-inicio" class="v4-section" hidden><div class="v4-home-places"><div class="v4-panel-head"><h2>Lugares</h2><button type="button" class="v4-link" onclick="v4NuevoLugarInicio()">+ Nuevo lugar</button></div><div id="v4LugaresInicio" class="v4-home-place-grid"></div></div><div class="v4-badge" id="v4Fecha"></div><h2 class="v4-title v4-home-title">Resumen general</h2><div class="v4-grid"><div class="v4-stat"><span>Por cobrar</span><strong id="v4Deuda">$0,00</strong><small id="v4ClientesPend">0 clientes</small></div><div class="v4-stat"><span>Cobrado hoy</span><strong id="v4Cobrado">$0,00</strong><small>Pagos registrados</small></div><div class="v4-stat"><span>Gastos de hoy</span><strong id="v4GastoHoy">$0,00</strong><small>Salidas registradas</small></div></div><div class="v4-actions"><button class="v4-tile" onclick="v4Ir('registro')"><span>＋</span>Nueva entrega</button><button class="v4-tile" onclick="v4Ir('clientes')"><span>＄</span>Registrar cobro</button></div><div class="v4-columns"><div class="v4-panel"><div class="v4-panel-head"><h3>Actividad reciente</h3><button class="v4-link" onclick="v4Ir('actividad')">Ver todo</button></div><div id="v4Reciente"></div></div><div class="v4-panel"><div class="v4-panel-head"><h3>Recordatorios de cobro</h3><button class="v4-link" onclick="v4Ir('recordatorios')">Ver todos</button></div><div id="v4Alertas"></div></div></div></section>
+  <section id="v4-registro" class="v4-section" hidden><h2 class="v4-title">Registro rápido</h2><p class="v4-sub">Agrega entregas de varios clientes sin abrir cada cuenta.</p><div class="v4-form"><label>Fecha de entrega<input id="v4FechaLote" type="date"></label><button class="v4-secondary" onclick="v4Fila()">+ Otra fila</button></div><div id="v4Filas"></div><p id="v4LoteTotal" class="v4-notice"></p><button class="v4-primary" onclick="v4GuardarLote()">Guardar entregas</button><p class="v4-muted">El sistema comprueba entregas de la misma fecha antes de guardar. Los precios previos no cambian.</p></section>
+  <section id="v4-recordatorios" class="v4-section" hidden><h2 class="v4-title">Recordatorios de cobro</h2><p class="v4-sub">Alertas internas por antigüedad de la entrega pendiente más antigua, no mensajes automáticos.</p><div class="v4-form"><label>Alertar desde (días)<input id="v4Dias" type="number" min="1" max="365" step="1"></label><button onclick="v4GuardarDias()">Guardar preferencia</button></div><div id="v4ListaAlertas" class="v4-panel"></div></section>
+  <section id="v4-gastos" class="v4-section" hidden><h2 class="v4-title">Gastos</h2><p class="v4-sub">Registra salidas reales de dinero, sin modificar la deuda de clientes.</p><form class="v4-form" onsubmit="v4Gasto(event)"><label>Fecha<input id="v4GFecha" type="date" required></label><label>Categoría<select id="v4GCategoria"><option>Transporte</option><option>Combustible</option><option>Materiales</option><option>Otros</option></select></label><label>Detalle<input id="v4GDetalle" maxlength="160" required placeholder="Ej. Gasolina"></label><label>Importe ($)<input id="v4GMonto" type="number" min="0.01" step="0.01" required></label><label>Método<select id="v4GMetodo"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option><option value="otro">Otro</option></select></label><button type="submit">Guardar gasto</button></form><div id="v4Gastos" class="v4-panel"></div></section>
+  <section id="v4-caja" class="v4-section" hidden><h2 class="v4-title">Cierre de caja</h2><p class="v4-sub">Movimientos reales del día, por método de pago. No suma el valor de entregas aún no cobradas.</p><div class="v4-form"><label>Fecha<input id="v4CajaFecha" type="date" onchange="v4Caja()"></label><button class="v4-secondary" onclick="v4Ir('gastos')">Registrar gasto</button></div><div id="v4CajaResumen"></div><form class="v4-form" onsubmit="v4Cerrar(event)"><label>Fondo inicial en efectivo ($)<input id="v4Fondo" type="number" min="0" step="0.01" value="0" required oninput="v4Caja()"></label><label>Efectivo contado ($)<input id="v4Contado" type="number" min="0" step="0.01" required oninput="v4Caja()"></label><button type="submit">Guardar cierre</button></form><div id="v4Diferencia" class="v4-notice"></div><h3>Cierres guardados</h3><div id="v4Cierres" class="v4-panel"></div></section>
+  <section id="v4-actividad" class="v4-section" hidden><h2 class="v4-title">Actividad y recuperación</h2><p class="v4-sub">Historial de cambios confirmados en la nube y entregas eliminadas.</p><div class="v4-form"><label>Buscar en historial<input id="v4BuscarAudit" type="search" oninput="v4Actividad()" placeholder="Cliente, operación, usuario"></label><button class="v4-secondary" onclick="v4Ir('papelera')">Papelera</button></div><div id="v4Audit" class="v4-list"></div></section>
+  <section id="v4-papelera" class="v4-section" hidden><h2 class="v4-title">Papelera</h2><p class="v4-sub">Recupera entregas sin abonos que fueron eliminadas o revertidas.</p><div id="v4Trash" class="v4-panel"></div></section>
+  <section id="v4-mas" class="v4-section" hidden><h2 class="v4-title">Más herramientas</h2><p class="v4-sub">Administra tu negocio y protege tus datos.</p><div class="v4-more-list"><button onclick="v4Ir('gastos')"><span class="v4-more-icon">↗</span><span><strong>Gastos</strong><small>Registrar y revisar salidas de dinero</small></span><span class="v4-chevron">›</span></button><button onclick="v4Ir('recordatorios')"><span class="v4-more-icon">◷</span><span><strong>Recordatorios</strong><small>Revisar deudas atrasadas</small></span><span class="v4-chevron">›</span></button><button onclick="v4Ir('actividad')"><span class="v4-more-icon">≡</span><span><strong>Actividad</strong><small>Historial de modificaciones</small></span><span class="v4-chevron">›</span></button><button onclick="v4Ir('papelera')"><span class="v4-more-icon">↶</span><span><strong>Papelera</strong><small>Recuperar entregas</small></span><span class="v4-chevron">›</span></button><button onclick="v4Ir('ajustes');document.getElementById('v4BackupSlot').scrollIntoView({block:'nearest'})"><span class="v4-more-icon">▤</span><span><strong>Informes y Excel</strong><small>Exportaciones y archivos</small></span><span class="v4-chevron">›</span></button><button onclick="v4Ir('ajustes')"><span class="v4-more-icon">⚙</span><span><strong>Ajustes y respaldos</strong><small>Nube, copias y actualizaciones</small></span><span class="v4-chevron">›</span></button></div></section>
+  <section id="v4-ajustes" class="v4-section v4-settings" hidden><h2 class="v4-title">Ajustes y respaldo</h2><p class="v4-sub">Sincronización, protección de datos, exportaciones y actualizaciones.</p><div class="v4-panel"><h3>Conexión y operador</h3><div class="v4-form"><label>Nombre en este navegador (declarado)<input id="v4Actor" maxlength="60" placeholder="Administrador" onchange="v4GuardarActor()"></label><button onclick="refrescarNube(true)">Actualizar datos</button><button class="v4-secondary" onclick="accesoNube()">Acceso a nube</button><button class="v4-secondary" onclick="resolverConflicto()">Resolver conflicto</button><button class="v4-secondary" onclick="descargarRecuperacion()">Copia local previa</button></div><p class="v4-notice">WhatsApp se activa en Meta y Netlify. La web usa una clave compartida; el nombre local no es una identidad autenticada.</p></div><div class="v4-panel" style="margin-top:12px"><h3>Archivos y actualización</h3><div id="v4BackupSlot"></div><p class="v4-muted">Exporta un respaldo antes de reemplazar la versión. La actualización no borra los datos locales.</p></div></section>
   <!-- Menú inicial: se muestra solo cuando todavía no hay ningún lugar creado.
        No carga tabla, precio ni nada más, solo los botones básicos para arrancar
        (crear un lugar nuevo) o restaurar datos con los accesos de más abajo. -->
@@ -552,7 +606,7 @@
     <button type="button" class="btn-nuevo-lugar-inicial" onclick="crearLugar()" style="background:#6f42c1; max-width:260px; margin:0 auto; display:block; padding:12px; font-size:15px;">+ Nuevo lugar</button>
   </div>
 
-  <div id="vistaLugar" style="display:none;">
+  <div id="vistaLugar" style="display:none;"><div class="v4-account-head"><button class="v4-secondary" onclick="v4Ir('clientes')">‹ Clientes</button><span class="v4-badge">CUENTA INDIVIDUAL</span></div>
 
     <div class="controls">
       <div class="control-precio">
@@ -585,6 +639,13 @@
       </div>
     </div>
 
+    <div class="resumen-cobro" aria-live="polite">
+      <div><small>Entregas pendientes</small><strong id="resultado">$0,00</strong></div>
+      <div><small>Saldo a favor</small><strong id="saldoFavor">$0,00</strong></div>
+      <div class="cobrar"><small>Por cobrar</small><strong id="netoCobrar">$0,00</strong></div>
+    </div>
+
+    <div class="filtros"><label>Buscar entrega<input type="search" id="buscarEntrega" placeholder="Fecha, litros, valor" oninput="aplicarFiltros()"></label><label>Desde<input type="date" id="filtroDesde" onchange="aplicarFiltros()"></label><label>Hasta<input type="date" id="filtroHasta" onchange="aplicarFiltros()"></label><label>Estado<select id="filtroEstado" onchange="aplicarFiltros()"><option value="todos">Todos pendientes</option><option value="sinabono">Sin abono</option><option value="parcial">Con abono</option></select></label><button onclick="limpiarFiltros()">Limpiar filtros</button></div><p class="filtro-info" id="infoFiltro"></p>
     <!-- Contenedor scrollable para que la tabla no se salga del recuadro blanco -->
     <div class="table-responsive">
       <table>
@@ -601,40 +662,28 @@
       </table>
     </div>
 
-    <div class="resultado" id="resultado">
-      Total: $0,00
-    </div>
+    <section class="barra-pagado" id="barraPagado">
+      <h3>Registrar cobro</h3>
+      <p class="pago-ayuda">Elige las fechas de entrega. Si las dejas vacías, se incluyen todas las entregas pendientes con fecha.</p>
+      <div class="pago-campos">
+        <label>Desde (opcional)<input type="date" id="inputDesdeCorte" onchange="actualizarVistaCobro(true)"></label>
+        <label>Hasta (opcional)<input type="date" id="inputHastaCorte" onchange="actualizarVistaCobro(true)"></label>
+      </div>
+      <div class="pago-preview" id="previewCobro" aria-live="polite"></div>
+      <div class="pago-campos">
+        <label>Dinero recibido ($)<input type="number" min="0" step="0.01" inputmode="decimal" id="dineroRecibido" oninput="actualizarVistaCobro(false)"></label>
+        <label>Fecha del pago<input type="date" id="fechaPago" onchange="actualizarVistaCobro(false)"></label>
+      </div>
+      <div class="v4-form"><label>Método de pago<select id="v4Metodo"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option><option value="otro">Otro</option><option value="sin_especificar">Sin especificar</option></select></label></div>
+      <p id="resultadoCobro" class="pago-ayuda" aria-live="polite"></p>
+      <div class="pago-acciones">
+        <button class="btn-marcar-pagado" id="btnConfirmarPago" onclick="marcarPagadoRango()">Registrar pago</button>
+        <button class="btn-calculo-rapido" id="btnAnticipo" onclick="registrarAnticipo()">Guardar anticipo</button>
+      </div>
+      <button class="btn-ver-pagados" id="botonVerPagados" onclick="alternarVerPagados()">Ver historial de pagos</button>
+      <div id="listaDiasPagados" style="display:none;"><div class="filtros"><label>Buscar pago<input type="search" id="buscarPago" oninput="filtrarPagos()" placeholder="Fecha, litros, importe"></label><label>Estado<select id="estadoPago" onchange="filtrarPagos()"><option value="todos">Todos</option><option value="activos">Activos</option><option value="anulados">Anulados</option></select></label></div><div id="listaRangosPagados"></div></div>
+    </section>
 
-    <!-- Marcar pagos por rango de fechas (permite marcar tandas de días salteados,
-         no solo "hasta" un día corrido, para que distintos pagos no se mezclen) -->
-    <div class="barra-pagado" id="barraPagado">
-      <div class="fila-rango-pago">
-        <input type="date" id="inputDesdeCorte" title="Desde (opcional, dejalo vacío para 'hasta' un día)">
-        <span class="separador-rango">a</span>
-        <input type="date" id="inputHastaCorte" title="Hasta (la última fecha ya pagada)">
-        <button class="btn-marcar-pagado" onclick="marcarPagadoRango()">Marcar pagado</button>
-      </div>
-      <div class="lista-rangos-pagados" id="listaRangosPagados">
-        <span class="sin-marca">Sin marcas de pago</span>
-      </div>
-      <button class="btn-ver-pagados" id="botonVerPagados" onclick="alternarVerPagados()" style="display:none;">Ver pagados</button>
-
-      <div id="listaDiasPagados" style="display:none;">
-        <div class="table-responsive" style="margin-top:10px;">
-          <table>
-            <thead>
-              <tr>
-                <th>Fecha</th>
-                <th>Cantidad</th>
-                <th>Dinero ($)</th>
-              </tr>
-            </thead>
-            <tbody id="cuerpoDiasPagados"></tbody>
-          </table>
-        </div>
-        <div class="total-pagados" id="totalDiasPagados">Total pagado: $0,00</div>
-      </div>
-    </div>
 
   </div>
 
@@ -676,6 +725,7 @@
   </table>
 </div>
 
+<dialog id="reciboDialog" class="recibo-dialog"><h3>Recibo de pago</h3><pre id="textoRecibo"></pre><div class="pago-acciones"><button onclick="copiarRecibo()">Copiar texto</button><button onclick="compartirRecibo()" style="background:#187849">WhatsApp / compartir</button><button onclick="document.getElementById('reciboDialog').close()">Cerrar</button></div></dialog>
 <script>
 
 let mesesConSeparador = [];
@@ -711,6 +761,7 @@ function evaluarSeparador(inputFecha, claseExtra) {
 function agregarDia(guardar = true) {
   const tabla = document.getElementById('tablaDias');
   const nuevaFila = tabla.insertRow(-1);
+  nuevaFila.dataset.id = nuevoId();
 
   const celdaFecha = nuevaFila.insertCell(0);
   celdaFecha.innerHTML = `<input type="date" onchange="actualizarFecha(this)">`;
@@ -735,9 +786,9 @@ function agregarDia(guardar = true) {
   `;
 
   const celdaAccion = nuevaFila.insertCell(3);
-  celdaAccion.innerHTML = `<button class="btn-borrar" onclick="eliminarFila(this)">Borrar</button>`;
+  celdaAccion.innerHTML = `<button class="btn-borrar" onclick="eliminarFila(this)">Borrar</button><button class="precio-fila" onclick="editarPrecioFila(this)">Precio/L</button>`;
 
-  if (guardar) guardarDatosLugar(lugarActual);
+  if (guardar) { guardarDatosLugar(lugarActual); actualizarVistaCobro(true); aplicarFiltros(); }
 }
 
 function calcularDineroPorLitros(inputLitros) {
@@ -745,7 +796,7 @@ function calcularDineroPorLitros(inputLitros) {
   const inputDinero = fila.querySelector('.valor');
 
   const litros = parseFloat(inputLitros.value) || 0;
-  const precioGlobal = parseFloat(document.getElementById('precioGlobal').value) || 0;
+  const precioGlobal = Number(inputDinero.dataset.precio) || 0;
 
   // Guardamos el precio usado específicamente para este registro
   inputDinero.setAttribute('data-precio', precioGlobal.toFixed(2));
@@ -760,32 +811,27 @@ function calcularDineroPorLitros(inputLitros) {
 
 function eliminarFila(boton) {
   const fila = boton.parentNode.parentNode;
+  if (importeAplicado(fila.dataset.id)>0) return;
+  if (!confirm("¿Borrar esta entrega?")) return;
   fila.parentNode.removeChild(fila);
   calcularTotal();
   guardarDatosLugar(lugarActual);
 }
 
-function calcularTotal() {
-  // Los días ya pagados no están en esta tabla (viven en la lista de la
-  // barra de pago), así que sumar todo lo que hay acá ya da el saldo pendiente.
-  const valores = document.querySelectorAll('#tablaDias tr .valor');
-  let total = 0;
-
-  valores.forEach(input => {
-    total += Number(input.value) || 0;
-  });
-
-  document.getElementById('resultado').textContent = 'Total: $' + total.toFixed(2).replace('.', ',');
-
-  if (lugarActual) guardarDatosLugar(lugarActual);
+function calcularTotal(guardar = true) {
+  const total=extraerDatosDeTabla().reduce((a,d)=>a+pendienteEntrega(d),0);
+  document.getElementById('resultado').textContent=formatearMonto(total/100);
+  if(guardar&&lugarActual)guardarDatosLugar(lugarActual);
+  actualizarVistaCobro(true);aplicarFiltros();
 }
 
 // Cuando se elige/cambia una fecha, la fila se reubica automáticamente
 // en el lugar cronológico que le corresponde (según el orden activo),
 // aunque sea una fecha "atrasada" que se cargó después de otras.
 function actualizarFecha(inputFecha) {
-  const datos = extraerDatosDeTabla();
+  const datos = extraerDatosDeTabla().concat(ultimosDiasPagados);
   renderizarTabla(ordenarDatos(datos));
+  guardarDatosLugar(lugarActual);
 }
 
 // true = más reciente primero (descendente) · false = más antiguo primero (ascendente)
@@ -803,6 +849,8 @@ function extraerDatosDeTabla() {
 
     if (inputFecha && inputLitros && inputDinero) {
       datos.push({
+        ...(fila._original||{}),
+        id: fila.dataset.id || (fila.dataset.id = nuevoId()),
         fecha: inputFecha.value,
         litros: inputLitros.value,
         dinero: inputDinero.value,
@@ -838,12 +886,12 @@ function renderizarTabla(datos) {
   document.getElementById('tablaDias').innerHTML = '';
   mesesConSeparador = [];
 
-  const rangosPagados = obtenerRangosLugar(lugarActual);
+  const aplicados = mapaAplicado(lugarActual,datos);
   const pendientes = [];
   const pagados = [];
 
   datos.forEach(d => {
-    if (d.fecha && rangosPagados.length && fechaEstaPagada(d.fecha, rangosPagados)) {
+    if (aplicados.has(d.id) && (aplicados.get(d.id)||0)>=centavos(d.dinero)) {
       pagados.push(d);
     } else {
       pendientes.push(d);
@@ -859,11 +907,15 @@ function renderizarTabla(datos) {
     const inputLitros = filaActual.querySelector('.litros');
     const inputDinero = filaActual.querySelector('.valor');
 
+    filaActual.dataset.id = d.id || nuevoId();
+    filaActual._original=d;
+    if(d.registradoPor){const t=document.createElement('small');t.className='abono-fila';t.textContent=(d.origen||'')+' · '+d.registradoPor;filaActual.cells[0].append(t);}
     inputFecha.value = d.fecha || '';
     inputLitros.value = d.litros || '';
     inputDinero.value = d.dinero || '0.00';
-    inputDinero.setAttribute('data-precio', d.precio || '0.60');
-
+    inputDinero.setAttribute('data-precio', d.precio ?? '0.60');
+    const abono=aplicados.get(d.id)||0;
+    if(abono>0){filaActual.querySelectorAll('input,button').forEach(el=>el.disabled=true);const t=document.createElement('small');t.className='abono-fila';t.textContent='Abonado '+formatearMonto(abono/100)+' · Falta '+formatearMonto((centavos(d.dinero)-abono)/100);filaActual.cells[2].append(t);}
     if (d.fecha) evaluarSeparador(inputFecha);
   });
 
@@ -874,74 +926,40 @@ function renderizarTabla(datos) {
 
   renderizarListaPagados();
   actualizarBarraPagado();
-  calcularTotal(); // recalcula el total y guarda el estado final
+  calcularTotal(false); // renderizar nunca debe modificar datos guardados
 }
 
 // Dibuja (o esconde) la tabla de días pagados dentro de la barra de pago,
 // con el mismo formato que la tabla principal, y el total pagado al final.
 function renderizarListaPagados() {
   const contenedor = document.getElementById('listaDiasPagados');
-  const cuerpo = document.getElementById('cuerpoDiasPagados');
-  const totalEl = document.getElementById('totalDiasPagados');
-  if (!contenedor || !cuerpo) return;
-
-  if (!mostrarPagados || ultimosDiasPagados.length === 0) {
-    contenedor.style.display = 'none';
-    cuerpo.innerHTML = '';
-    return;
-  }
-
-  contenedor.style.display = 'block';
-  cuerpo.innerHTML = '';
-
-  let total = 0;
-
-  // Agrupa los días pagados según el lapso (rango de fechas) en el que
-  // fueron marcados, en vez de mezclarlos todos juntos: cada "Marcar pagado"
-  // que se hizo aparece como su propio bloque, ordenado por fecha "hasta".
-  const rangos = obtenerRangosLugar(lugarActual);
-  const rangosOrdenados = rangos.slice().sort((a, b) => (a.hasta || '').localeCompare(b.hasta || ''));
-  const usados = new Set();
-
-  const pintarBloque = (etiqueta, dias) => {
-    const filaEncabezado = cuerpo.insertRow(-1);
-    filaEncabezado.className = 'separador-mes';
-    const celdaEncab = filaEncabezado.insertCell(0);
-    celdaEncab.colSpan = 3;
-
-    let subtotal = 0;
-    dias.forEach(d => subtotal += Number(d.dinero) || 0);
-    celdaEncab.textContent = etiqueta + ' · ' + formatearMonto(subtotal);
-
-    dias.slice().sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '')).forEach(d => {
-      const dinero = Number(d.dinero) || 0;
-      total += dinero;
-      const fila = cuerpo.insertRow(-1);
-      fila.insertCell(0).textContent = d.fecha ? formatearFecha(d.fecha) : 'Sin fecha';
-      fila.insertCell(1).textContent = (Number(d.litros) || 0) + ' L';
-      fila.insertCell(2).textContent = formatearMonto(dinero);
-    });
-  };
-
-  rangosOrdenados.forEach(rango => {
-    const diasDelRango = ultimosDiasPagados.filter(d =>
-      d.fecha && !usados.has(d.fecha) && (!rango.desde || d.fecha >= rango.desde) && d.fecha <= rango.hasta
-    );
-    if (!diasDelRango.length) return;
-    diasDelRango.forEach(d => usados.add(d.fecha));
-
-    const etiqueta = rango.desde
-      ? formatearFecha(rango.desde) + ' – ' + formatearFecha(rango.hasta)
-      : 'hasta ' + formatearFecha(rango.hasta);
-    pintarBloque(etiqueta, diasDelRango);
+  const lista = document.getElementById('listaRangosPagados');
+  contenedor.style.display = mostrarPagados ? 'block' : 'none';
+  lista.replaceChildren();
+  if (!mostrarPagados) return;
+  const pagos = obtenerRangosLugar(lugarActual).slice().reverse();
+  if (!pagos.length) { lista.textContent = 'Todavía no hay pagos registrados.'; return; }
+  const datos = ultimosDiasPagados.concat(extraerDatosDeTabla());
+  pagos.forEach(p => {
+    const item = document.createElement('details');
+    item.className = 'historial-pago' + (p.anulado ? ' anulado' : '');
+    const titulo = document.createElement('summary');
+    titulo.textContent = (p.anulado ? 'Anulado · ' : '') + (p.legacy ? 'Pago anterior' : p.tipo==='abono'?'Abono parcial':p.ids.length ? 'Pago' : 'Anticipo') + ' · ' + formatearFecha(p.fecha || p.hasta || '') + ' · ' + textoImportePago(p);
+    item.append(titulo);
+    const detalle = document.createElement('div'); detalle.className = 'detalle-pago';
+    const dias = datos.filter(d => p.ids.includes(d.id));
+    const lineas = ['Método: '+(p.metodo||'Sin especificar'),(p.legacy ? 'Aplicado a entregas conservadas: ' : 'Importe aplicado a entregas: ') + formatearMonto(p.liquidado/100), (p.legacy ? 'Importe histórico: ' : 'Dinero recibido: ') + textoImportePago(p)];
+    if (p.recibido < p.liquidado) lineas.push('Saldo a favor utilizado: ' + formatearMonto((p.liquidado-p.recibido)/100));
+    if (p.recibido > p.liquidado) lineas.push('Saldo a favor generado: ' + formatearMonto((p.recibido-p.liquidado)/100));
+    if (p.legacy) lineas.push('Fecha real de cobro desconocida. La fecha mostrada corresponde al fin del corte.');
+    dias.forEach(d => lineas.push(formatearFecha(d.fecha)+' · '+d.litros+' L · aplicado '+formatearMonto(importeOperacion(p,d)/100))); 
+    if (dias.length < p.ids.length) lineas.push('Algunas entregas ya no están disponibles.');
+    lineas.forEach(t => {const div=document.createElement('div');div.textContent=t;detalle.append(div);});
+    item.append(detalle);item.dataset.anulado=String(!!p.anulado);const recibo=document.createElement('button');recibo.className='pago-recibo';recibo.textContent='Ver recibo';recibo.onclick=()=>abrirRecibo(p);item.append(recibo);
+    if (!p.anulado) {const b=document.createElement('button');b.type='button';b.className='anular';b.textContent='Anular pago';b.onclick=()=>quitarRangoPago(p.id);item.append(b);}
+    lista.append(item);
   });
-
-  // Por si quedó algún día pagado que no cae en ningún lapso guardado
-  // (ej. datos importados de otro dispositivo)
-  const sinLapso = ultimosDiasPagados.filter(d => !d.fecha || !usados.has(d.fecha));
-  if (sinLapso.length) pintarBloque('Sin lapso asignado', sinLapso);
-
-  totalEl.textContent = 'Total pagado: ' + formatearMonto(total);
+  filtrarPagos();
 }
 
 // Cambia entre "más reciente primero" y "más antiguo primero"
@@ -949,7 +967,7 @@ function alternarOrden() {
   ordenDescendente = !ordenDescendente;
   guardarClave('cdm_orden', ordenDescendente ? 'desc' : 'asc');
 
-  const datos = extraerDatosDeTabla();
+  const datos = extraerDatosDeTabla().concat(ultimosDiasPagados);
   renderizarTabla(ordenarDatos(datos));
   actualizarBotonOrden();
 }
@@ -1005,12 +1023,13 @@ function generarInformeImagen() {
 
   let totalLitros = 0;
   let totalDinero = 0;
+  let totalAbonos = 0;
   let hayDatos = false;
 
   filasTabla.forEach(fila => {
     // Los días ya marcados como pagados (ocultos) no entran al informe,
-    // salvo que en ese momento se esté mostrando el histórico en pantalla.
-    if (fila.style.display === 'none') return;
+    // El histórico se consulta por separado y no modifica el informe pendiente.
+    // Los filtros visuales no alteran el informe de toda la deuda.
 
     // El encabezado plegable "Días pagados (N)" es solo un control visual, no un dato
     if (fila.classList.contains('separador-pagados')) return;
@@ -1038,7 +1057,7 @@ function generarInformeImagen() {
       const dinero = parseFloat(inputDinero.value) || 0;
 
       totalLitros += litros;
-      totalDinero += dinero;
+      totalDinero += dinero; totalAbonos += importeAplicado(fila.dataset.id);
 
       const sigla = inputFecha.value ? obtenerSiglaDia(inputFecha.value) : '';
 
@@ -1078,6 +1097,16 @@ function generarInformeImagen() {
   celdaTotalDinero.textContent = '$' + totalDinero.toFixed(2).replace('.', ',');
   celdaTotalDinero.style.fontWeight = 'bold';
 
+  const credito = saldoCredito(lugarActual);
+  if(totalAbonos>0){const fila=tablaReporteCuerpo.insertRow(-1);fila.insertCell(0).colSpan=4;fila.cells[0].textContent='Abonos aplicados a estas entregas';fila.insertCell(1).textContent='−'+formatearMonto(totalAbonos/100);}
+  if (credito > 0 || totalAbonos>0) {
+    const fila = tablaReporteCuerpo.insertRow(-1);
+    fila.insertCell(0).colSpan = 4; fila.cells[0].textContent = 'Saldo a favor del cliente';
+    fila.insertCell(1).textContent = formatearMonto(credito/100);
+    const neto = tablaReporteCuerpo.insertRow(-1); neto.className = 'total-fila';
+    neto.insertCell(0).colSpan = 4; neto.cells[0].textContent = 'TOTAL POR COBRAR';
+    neto.insertCell(1).textContent = formatearMonto(Math.max(0, centavos(totalDinero)-credito-totalAbonos)/100);
+  }
   // Renderizar el contenedor oculto con html2canvas y descargarlo como PNG
   const contenedorReporte = document.getElementById('reporteExportar');
 
@@ -1119,12 +1148,13 @@ function exportarLibroDiario() {
   }
 
   const wb = XLSX.utils.book_new();
-  const resumenFilas = [['Lugar', 'Total Debe ($)', 'Total Haber ($)', 'Saldo Final ($)']];
+  const resumenFilas = [['Lugar', 'Total Debe ($)', 'Total Haber aplicado ($)', 'Saldo Final ($)']];
   const nombresHojaUsados = new Set();
   let huboAlgunDato = false;
 
   lugares.forEach(lugar => {
-    const datosGuardados = JSON.parse(localStorage.getItem('cdm_datos_' + lugar)) || [];
+    migrarLugar(lugar);
+    const datosGuardados = leerEntregas(lugar);
 
     // Solo filas con fecha, ordenadas cronológicamente (un libro diario va en orden de fecha)
     const datosOrdenados = datosGuardados
@@ -1136,48 +1166,47 @@ function exportarLibroDiario() {
     const filas = [
       ['LIBRO DIARIO - ' + lugar],
       [],
-      ['Fecha', 'Detalle', 'Debe ($)', 'Haber ($)', 'Saldo ($)']
+      ['Fecha', 'Detalle', 'Debe ($)', 'Haber aplicado ($)', 'Saldo ($)', 'Importe histórico del corte ($)']
     ];
 
-    datosOrdenados.forEach(d => {
-      const litros = parseFloat(d.litros) || 0;
-      const precio = parseFloat(d.precio) || 0;
-      const debe = parseFloat(d.dinero) || 0;
+    const movimientos=datosOrdenados.map(d=>({fecha:d.fecha,detalle:'Entrega de '+(Number(d.litros)||0).toFixed(1)+' L a $'+(Number(d.precio)||0).toFixed(2)+'/L',debe:centavos(d.dinero)/100,haber:0}));
+    for (const pago of obtenerRangosLugar(lugar).filter(p => !p.anulado)) {
+      movimientos.push({
+        fecha: pago.fecha || pago.hasta || '',
+        detalle: pago.legacy ? 'Fin de corte histórico (fecha del cobro desconocida)' : pago.ids.length ? 'Cobro registrado' : 'Anticipo recibido',
+        debe: 0,
+        haber: (pago.legacy ? pago.liquidado : pago.recibido) / 100,
+        historico: pago.legacy ? importeDocumentado(pago) ?? 'Importe desconocido' : null
+      });
+    }
+    movimientos.sort((a,b)=>a.fecha.localeCompare(b.fecha));
+    movimientos.forEach(m=>filas.push([formatearFecha(m.fecha),m.detalle,m.debe,m.haber,0,m.historico ?? null]));
+    const hayMovimientos=movimientos.length>0;
 
-      filas.push([
-        formatearFecha(d.fecha),
-        'Entrega de ' + litros.toFixed(1) + ' L a $' + precio.toFixed(2) + '/L',
-        debe,
-        0,
-        0 // se reemplaza por fórmula más abajo
-      ]);
-    });
-
-    const hayMovimientos = datosOrdenados.length > 0;
     if (hayMovimientos) huboAlgunDato = true;
 
     filas.push([]);
     filas.push(['', 'SALDO FINAL', 0, 0, 0]); // se completa con fórmulas también
 
     const ws = XLSX.utils.aoa_to_sheet(filas);
-    ws['!cols'] = [{ wch: 14 }, { wch: 38 }, { wch: 13 }, { wch: 13 }, { wch: 13 }];
+    ws['!cols'] = [{ wch: 14 }, { wch: 51 }, { wch: 13 }, { wch: 19 }, { wch: 13 }, { wch: 30 }];
 
     // Las filas de datos empiezan en la fila 4 de la hoja (1=título, 2=vacía, 3=encabezados)
     const primeraFilaDatos = 4;
-    const ultimaFilaDatos = primeraFilaDatos + datosOrdenados.length - 1;
+    const ultimaFilaDatos = primeraFilaDatos + movimientos.length - 1;
 
     if (hayMovimientos) {
       for (let fila = primeraFilaDatos; fila <= ultimaFilaDatos; fila++) {
         const formulaSaldo = fila === primeraFilaDatos
-          ? `=C${fila}-D${fila}`
-          : `=E${fila - 1}+C${fila}-D${fila}`;
+          ? `C${fila}-D${fila}`
+          : `E${fila - 1}+C${fila}-D${fila}`;
         ws['E' + fila] = { t: 'n', f: formulaSaldo };
       }
 
       const filaTotal = ultimaFilaDatos + 2; // hay una fila vacía antes del total
-      ws['C' + filaTotal] = { t: 'n', f: `=SUM(C${primeraFilaDatos}:C${ultimaFilaDatos})` };
-      ws['D' + filaTotal] = { t: 'n', f: `=SUM(D${primeraFilaDatos}:D${ultimaFilaDatos})` };
-      ws['E' + filaTotal] = { t: 'n', f: `=E${ultimaFilaDatos}` };
+      ws['C' + filaTotal] = { t: 'n', f: `SUM(C${primeraFilaDatos}:C${ultimaFilaDatos})` };
+      ws['D' + filaTotal] = { t: 'n', f: `SUM(D${primeraFilaDatos}:D${ultimaFilaDatos})` };
+      ws['E' + filaTotal] = { t: 'n', f: `E${ultimaFilaDatos}` };
 
       resumenFilas.push([
         lugar,
@@ -1211,6 +1240,7 @@ function exportarLibroDiario() {
       }
     });
   });
+  wsResumen['!ref'] = 'A1:D' + resumenFilas.length;
   wsResumen['!cols'] = [{ wch: 20 }, { wch: 16 }, { wch: 16 }, { wch: 16 }];
   XLSX.utils.book_append_sheet(wb, wsResumen, 'Resumen');
 
@@ -1268,6 +1298,15 @@ function formatearFecha(fechaString) {
    reintentan automáticamente. */
 
 const API_DATOS = '/api/datos';
+const REV_KEY='__cdm_cloud_rev__';
+let conflictoNube=false, consultaNube=false;
+function headersNube(){const token=sessionStorage.getItem('cdm_access_session');return {'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})};}
+function avisoNube(texto){const el=document.getElementById('avisoSync');if(el){el.textContent=texto;el.hidden=!texto;}}
+async function accesoNube(){const token=prompt('Clave de acceso a la nube (configurada en Netlify).');if(token===null)return;sessionStorage.setItem('cdm_access_session',token);if(hayPendientes()&&!conflictoNube)await sincronizarPendientes();else await refrescarNube(true);}
+async function refrescarNube(manual=false){if(consultaNube||syncEnCurso)return;if(hayPendientes()){if(manual)avisoNube('Hay cambios locales pendientes. Primero sincronízalos o exporta los datos antes de resolver un conflicto.');await sincronizarPendientes();return;}if(!manual&&(document.hidden||document.activeElement?.matches('input,textarea,select,button')||document.querySelector('dialog[open]')))return;consultaNube=true;try{const changed=await sincronizarDesdeNube();if(changed){inicializarApp();if(panelAbierto){document.getElementById('vistaLugar').style.display='none';document.getElementById('menuInicial').style.display='none';renderPanelClientes();}}}finally{consultaNube=false;}}
+function descargarRecuperacion(){const data=localStorage.getItem('__cdm_local_recovery__');if(!data){alert('No hay copia local previa.');return;}const a=document.createElement('a');const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.href=url;a.download='recuperacion_local.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function resolverConflicto(){if(!conflictoNube){alert('No hay un conflicto de sincronización detectado.');return;}if(!confirm('Hay una edición más reciente en la nube. Exporta los cambios locales primero. ¿Descargar copia y descartar la cola local para cargar la nube?'))return;localStorage.setItem('__cdm_local_recovery__',JSON.stringify(obtenerSnapshotDatos()));exportarDatos();guardarPendientes({});localStorage.removeItem(REV_KEY);conflictoNube=false;refrescarNube(true);}
+
 const CLAVE_PENDIENTES = '__cdm_pendientes_sync__';
 
 /* ---- Indicador visual (ícono de nube arriba a la derecha) ----
@@ -1326,107 +1365,40 @@ function hayPendientes() {
 
 // Guarda una clave en localStorage (rápido, local) Y la sube a la nube
 function guardarClave(clave, valor) {
+  if (localStorage.getItem(clave) === valor) return;
   localStorage.setItem(clave, valor);
-  marcarEstadoNube('guardando');
-
-  fetch(API_DATOS, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ key: clave, value: valor })
-  })
-    .then(resp => {
-      if (!resp.ok) throw new Error('Respuesta no válida del servidor');
-      quitarPendiente(clave);
-      marcarEstadoNube(hayPendientes() ? 'pendiente' : 'guardado');
-    })
-    .catch(err => {
-      console.warn('No se pudo sincronizar "' + clave + '" con la nube, se guardará como pendiente:', err);
-      agregarPendiente(clave, 'set', valor);
-    });
+  if(['cdm_lugarActual','cdm_orden','cdm_tema_local','cdm_v4_audit'].includes(clave))return;
+  agregarPendiente(clave, 'set', valor);
+  queueMicrotask(sincronizarPendientes);
 }
-
-// Borra una clave de localStorage Y de la nube
 function borrarClave(clave) {
+  if(clave==='cdm_v4_audit'||localStorage.getItem(clave)===null)return;
   localStorage.removeItem(clave);
-  marcarEstadoNube('guardando');
-
-  fetch(API_DATOS + '?key=' + encodeURIComponent(clave), { method: 'DELETE' })
-    .then(resp => {
-      if (!resp.ok) throw new Error('Respuesta no válida del servidor');
-      quitarPendiente(clave);
-      marcarEstadoNube(hayPendientes() ? 'pendiente' : 'guardado');
-    })
-    .catch(err => {
-      console.warn('No se pudo borrar "' + clave + '" en la nube, se guardará como pendiente:', err);
-      agregarPendiente(clave, 'delete', null);
-    });
+  agregarPendiente(clave, 'delete', null);
+  queueMicrotask(sincronizarPendientes);
 }
-
-// Intenta subir todas las operaciones pendientes (se llama al recuperar conexión,
-// al abrir la app, y cada cierto tiempo por si acaso)
+let syncEnCurso = null;
 async function sincronizarPendientes() {
-  const pendientes = obtenerPendientes();
-  const claves = Object.keys(pendientes);
-  if (claves.length === 0) {
-    marcarEstadoNube('guardado');
-    return;
-  }
-
-  marcarEstadoNube('pendiente');
-
-  for (const clave of claves) {
-    const op = pendientes[clave];
-    try {
-      let resp;
-      if (op.tipo === 'delete') {
-        resp = await fetch(API_DATOS + '?key=' + encodeURIComponent(clave), { method: 'DELETE' });
-      } else {
-        resp = await fetch(API_DATOS, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ key: clave, value: op.valor })
-        });
-      }
-      if (!resp.ok) throw new Error('Respuesta no válida del servidor');
-      quitarPendiente(clave);
-    } catch (err) {
-      console.warn('Sigue sin poder subirse "' + clave + '":', err);
-      // Se deja en la lista de pendientes para reintentar más adelante
-    }
-  }
-
-  marcarEstadoNube(hayPendientes() ? 'pendiente' : 'guardado');
+ if(syncEnCurso)return syncEnCurso;if(conflictoNube||!hayPendientes())return;
+ syncEnCurso=(async()=>{while(hayPendientes()){
+   const pending=obtenerPendientes(),rev=localStorage.getItem(REV_KEY);
+   if(rev===null){conflictoNube=true;avisoNube('Cambios locales de una versión anterior. Exporta tus datos y resuelve el conflicto antes de sincronizar.');break;}
+   try{marcarEstadoNube('guardando');const resp=await fetch(API_DATOS,{method:'POST',headers:headersNube(),body:JSON.stringify({rev:Number(rev),actor:typeof v4Actor==='function'?v4Actor():'Web',ops:Object.entries(pending).map(([key,op])=>({key,...op}))}),signal:AbortSignal.timeout(10000)});
+   if(resp.status===401){avisoNube('La nube requiere una clave. Pulsa Acceso a nube.');break;}
+   if([409,422,426].includes(resp.status)){conflictoNube=true;const info=await resp.json().catch(()=>({}));avisoNube('Sincronización detenida para proteger tus datos. '+(info.error||'Hay cambios de otro dispositivo.')+' Usa Resolver conflicto.');break;}
+   if(!resp.ok)throw Error('Error de sincronización');const result=await resp.json();localStorage.setItem(REV_KEY,String(result.rev));if(result.meta)for(const [k,v] of Object.entries(result.meta)){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}
+   const current=obtenerPendientes();for(const [k,op] of Object.entries(pending))if(JSON.stringify(current[k])===JSON.stringify(op))delete current[k];guardarPendientes(current);avisoNube('');
+   }catch(e){console.warn(e);avisoNube('Sin conexión o error de nube. Cambios conservados localmente.');break;}
+ }} )();try{await syncEnCurso;}finally{syncEnCurso=null;marcarEstadoNube(hayPendientes()?'pendiente':'guardado');}
 }
-
-// Reintenta apenas el navegador detecta que volvió la conexión a internet
-window.addEventListener('online', sincronizarPendientes);
-
-// Además, por si el navegador no avisa bien, reintenta cada 20 segundos si hay pendientes
-setInterval(() => {
-  if (hayPendientes()) sincronizarPendientes();
-}, 20000);
-
-// Al abrir la app: trae todo lo guardado en la nube y lo copia a localStorage
-// ANTES de construir la interfaz, para que se vea lo más actualizado posible.
-async function sincronizarDesdeNube() {
-  try {
-    const resp = await fetch(API_DATOS);
-    if (!resp.ok) throw new Error('Respuesta no válida del servidor');
-    const datosNube = await resp.json();
-    Object.keys(datosNube).forEach(clave => {
-      if (datosNube[clave] !== null && datosNube[clave] !== undefined) {
-        localStorage.setItem(clave, datosNube[clave]);
-      }
-    });
-    marcarEstadoNube(hayPendientes() ? 'pendiente' : 'guardado');
-  } catch (err) {
-    // Si falla (sin internet, función no desplegada, etc.) seguimos con lo que haya en local
-    console.warn('No se pudo sincronizar desde la nube, se usan los datos locales:', err);
-    marcarEstadoNube('error');
-  }
-
-  // Si quedaron cambios pendientes de una sesión anterior sin internet, los reintenta
-  if (hayPendientes()) sincronizarPendientes();
+window.addEventListener('online',()=>{sincronizarPendientes();refrescarNube();});
+setInterval(()=>{if(hayPendientes())sincronizarPendientes();else refrescarNube();},45000);
+window.addEventListener('focus',()=>refrescarNube());
+async function sincronizarDesdeNube(){
+ try{const resp=await fetch(API_DATOS,{headers:headersNube(),cache:'no-store',signal:AbortSignal.timeout(10000)});if(resp.status===401){avisoNube('La nube requiere una clave. Pulsa Acceso a nube.');marcarEstadoNube('error');return false;}if(!resp.ok)throw Error('Error de nube');const rev=resp.headers.get('X-CDM-Revision');if(rev===null)throw Error('Servidor antiguo');const remote=await resp.json();const prev=localStorage.getItem(REV_KEY);if(hayPendientes()){if(prev!==rev){conflictoNube=true;avisoNube('Hay cambios en la nube y cambios locales. Usa Resolver conflicto.');}else sincronizarPendientes();return false;}
+ const changed=prev!==rev; if(changed){if(prev!==null||Object.keys(localStorage).some(k=>k.startsWith('cdm_datos_'))){const key='__cdm_local_recovery__';if(!localStorage.getItem(key)||prev!==null)localStorage.setItem(key,JSON.stringify(obtenerSnapshotDatos()));}for(const k of Object.keys(localStorage)){if(k.startsWith('cdm_')&&!['cdm_tema_local','cdm_lugarActual','cdm_orden','cdm_ultimoBackupAuto'].includes(k)&&!Object.hasOwn(remote,k))localStorage.removeItem(k);}for(const [k,v] of Object.entries(remote)){if(!['cdm_tema_local','cdm_lugarActual','cdm_orden','cdm_ultimoBackupAuto'].includes(k)&&v!=null)localStorage.setItem(k,v);}localStorage.setItem(REV_KEY,rev);}
+ marcarEstadoNube('guardado');avisoNube('');return changed;
+ }catch(e){console.warn(e);marcarEstadoNube('error');avisoNube('No se pudo consultar la nube. Se mantienen los datos locales.');return false;}
 }
 
 /* =========================================================
@@ -1522,127 +1494,113 @@ function guardarCortes(cortes) {
 
 // Devuelve los rangos de pago de un lugar, normalizando el formato viejo
 // (una sola fecha de corte en texto) por si quedó algo guardado así.
-function obtenerRangosLugar(lugar) {
-  const cortes = obtenerCortes();
-  const valor = cortes[lugar];
-  if (!valor) return [];
-  if (Array.isArray(valor)) return valor;
-  return [{ desde: '', hasta: valor }];
+function nuevoId() { return globalThis.crypto?.randomUUID?.() || 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2); }
+function centavos(n) { const v=Number(n); return Number.isFinite(v)?Math.round(v*100):0; }
+function formatearMonto(monto) { return '$' + Number(monto).toFixed(2).replace('.', ','); }
+function importeDocumentado(pago) {
+  if (!pago.legacy) return pago.recibido / 100;
+  const valor = pago.montoOriginal ?? pago.monto;
+  if (typeof valor !== 'number' && (typeof valor !== 'string' || !valor.trim())) return null;
+  const cent = Math.round(Number(valor) * 100);
+  return Number.isSafeInteger(cent) && cent >= 0 ? cent / 100 : null;
 }
-
-// True si una fecha cae dentro de alguno de los rangos ya marcados como pagados
-function fechaEstaPagada(fecha, rangos) {
-  return rangos.some(r => (!r.desde || fecha >= r.desde) && fecha <= r.hasta);
+function textoImportePago(pago) {
+  const importe = importeDocumentado(pago);
+  return importe === null ? 'Importe desconocido' : formatearMonto(importe);
 }
-
-// Suma el dinero de los días de la tabla actual que caen dentro de un rango de fechas
-function calcularMontoRango(desde, hasta) {
-  const datos = extraerDatosDeTabla();
-  let total = 0;
-  datos.forEach(d => {
-    if (d.fecha && (!desde || d.fecha >= desde) && d.fecha <= hasta) {
-      total += Number(d.dinero) || 0;
-    }
+function hoyLocal() { const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function leerEntregas(lugar) { return JSON.parse(localStorage.getItem('cdm_datos_'+lugar)) || []; }
+function asignarIds(datos) {
+  const cuenta = new Map();
+  return datos.map(d => {const k=JSON.stringify([d.fecha||'',String(d.litros||''),String(d.dinero||''),String(d.precio||'0.60')]);const n=(cuenta.get(k)||0)+1;cuenta.set(k,n);return {...d,id:d.id||'legacy:'+k+':'+n};});
+}
+function convertirPagos(valor, datos) {
+  const rangos = normalizarRangosValor(valor);
+  const usados=new Set(rangos.filter(p=>Array.isArray(p.ids)&&!p.anulado).flatMap(p=>p.ids));
+  return rangos.map((p,i)=>{
+    if(Array.isArray(p.ids)) return p;
+    const ids=datos.filter(d=>d.fecha&&(!p.desde||d.fecha>=p.desde)&&d.fecha<=p.hasta&&!usados.has(d.id));
+    ids.forEach(d=>usados.add(d.id));
+    const importe=ids.reduce((a,d)=>a+centavos(d.dinero),0);
+    return {...p,id:'legacy-pago:'+JSON.stringify([p.desde||'',p.hasta,i]),ids:ids.map(d=>d.id),fecha:p.hasta,liquidado:importe,recibido:importe,legacy:true,montoOriginal:p.monto};
   });
-  return total;
 }
-
-function formatearMonto(monto) {
-  return '$' + Number(monto).toFixed(2).replace('.', ',');
+function migrarLugar(lugar) {
+  if(!lugar || lugar===LUGAR_TEMPORAL)return;
+  const original=leerEntregas(lugar), datos=asignarIds(original), cortes=obtenerCortes();
+  const anterior=cortes[lugar], pagos=convertirPagos(anterior,datos);
+  const cambioDatos=JSON.stringify(original)!==JSON.stringify(datos);
+  const cambioPagos=!!anterior&&JSON.stringify(anterior)!==JSON.stringify(pagos);
+  if(cambioDatos||cambioPagos){
+    respaldoProteccion('migracion');
+    if(cambioDatos) guardarClave('cdm_datos_'+lugar,JSON.stringify(datos));
+    if(cambioPagos){cortes[lugar]=pagos;guardarCortes(cortes);}
+  }
 }
-
-// Agrega un nuevo rango pagado (no pisa los anteriores, así distintos pagos no se mezclan)
-function marcarPagadoRango() {
-  const inputDesde = document.getElementById('inputDesdeCorte');
-  const inputHasta = document.getElementById('inputHastaCorte');
-  const desde = inputDesde.value;
-  const hasta = inputHasta.value;
-
-  if (!hasta) {
-    alert('Elegí al menos la fecha "hasta" (la última que ya te pagaron).');
-    return;
-  }
-  if (desde && desde > hasta) {
-    alert('La fecha "desde" no puede ser posterior a "hasta".');
-    return;
-  }
-  if (!lugarActual || lugarActual === LUGAR_TEMPORAL) {
-    alert('Elegí un lugar guardado antes de marcar un pago.');
-    return;
-  }
-
-  const monto = calcularMontoRango(desde || '', hasta);
-  const cortes = obtenerCortes();
-  const rangos = obtenerRangosLugar(lugarActual);
-  rangos.push({ desde: desde || '', hasta, monto });
-  cortes[lugarActual] = rangos;
-  guardarCortes(cortes);
-
-  inputDesde.value = '';
-  inputHasta.value = '';
-  mostrarPagados = false;
-  cargarDatosLugar(lugarActual); // vuelve a renderizar aplicando el nuevo rango
+function obtenerRangosLugar(lugar) { if(!lugar||lugar===LUGAR_TEMPORAL)return []; return convertirPagos(obtenerCortes()[lugar],asignarIds(leerEntregas(lugar))); }
+function saldoCredito(lugar) {return obtenerRangosLugar(lugar).filter(p=>!p.anulado).reduce((a,p)=>a+p.recibido-p.liquidado,0);}
+function seleccionCobro() {
+  const desde=document.getElementById('inputDesdeCorte').value,hasta=document.getElementById('inputHastaCorte').value;
+  const invalido=!!(desde&&hasta&&desde>hasta);
+  const dias=invalido?[]:extraerDatosDeTabla().filter(d=>d.fecha&&(!desde||d.fecha>=desde)&&(!hasta||d.fecha<=hasta)).sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.id.localeCompare(b.id));
+  const total=dias.reduce((a,d)=>a+pendienteEntrega(d),0);
+  const saldo=Math.max(0,saldoCredito(lugarActual));const usar=Math.min(saldo,total);
+  return {desde,hasta,invalido,dias,total,saldo,usar,neto:total-usar};
 }
-
-// Quita un rango puntual de pago (sin afectar los demás)
-function quitarRangoPago(indice) {
-  if (!lugarActual) return;
-  if (!confirm('¿Quitar esta marca de pago? Esos días van a volver a mostrarse.')) return;
-
-  const cortes = obtenerCortes();
-  const rangos = obtenerRangosLugar(lugarActual);
-  rangos.splice(indice, 1);
-
-  if (rangos.length) {
-    cortes[lugarActual] = rangos;
-  } else {
-    delete cortes[lugarActual];
-  }
-  guardarCortes(cortes);
-
-  mostrarPagados = false;
+function actualizarVistaCobro(reiniciar=false) {
+  const panel=document.getElementById('barraPagado'); if(!panel)return;
+  const temporal=!lugarActual||lugarActual===LUGAR_TEMPORAL;
+  panel.style.display=temporal?'none':'';
+  const s=seleccionCobro();
+  const totalPendiente=extraerDatosDeTabla().reduce((a,d)=>a+pendienteEntrega(d),0);
+  document.getElementById('saldoFavor').textContent=formatearMonto(s.saldo/100);
+  document.getElementById('netoCobrar').textContent=formatearMonto(Math.max(0,totalPendiente-s.saldo)/100);
+  const input=document.getElementById('dineroRecibido'); const fecha=document.getElementById('fechaPago');
+  if(!fecha.value)fecha.value=hoyLocal();
+  if(reiniciar)input.value=(Math.max(0,s.neto)/100).toFixed(2);
+  const recibido=centavos(input.value);
+  const montoValido=input.value!==''&&input.validity.valid&&Number.isFinite(Number(input.value))&&recibido>=0;
+  const valido= !temporal&&!s.invalido&&s.dias.length>0&&s.total>=0&&!!fecha.value&&montoValido&&(recibido+s.usar>0||s.total===0)&&s.dias.every(d=>centavos(d.dinero)>=0);
+  document.getElementById('previewCobro').innerHTML='<div><span>Entregas seleccionadas ('+s.dias.length+')</span><strong>'+formatearMonto(s.total/100)+'</strong></div><div><span>Saldo a favor aplicado</span><strong>−'+formatearMonto(s.usar/100)+'</strong></div><div><span>Importe a cobrar</span><strong>'+formatearMonto(s.neto/100)+'</strong></div>';
+  const restante=s.saldo+recibido-s.total;
+  document.getElementById('resultadoCobro').textContent=s.invalido?'El rango de fechas no es válido.':!s.dias.length?'No hay entregas con fecha seleccionadas. Puedes guardar un anticipo.':!montoValido?'Introduce un importe válido.':recibido<s.neto?'Abono parcial: quedarán '+formatearMonto((s.neto-recibido)/100)+' pendientes en esta selección. Se aplica primero a las entregas más antiguas.':'Saldo a favor después del cobro: '+formatearMonto(restante/100);
+  document.getElementById('btnConfirmarPago').disabled=!valido;document.getElementById('btnConfirmarPago').textContent=recibido<s.neto?'Registrar abono':'Registrar pago';
+  document.getElementById('btnAnticipo').disabled=temporal||!montoValido||recibido<=0||!fecha.value;
+}
+function guardarOperacion(p) {
+  guardarDatosLugar(lugarActual);
+  respaldoProteccion('pago');
+  const cortes=obtenerCortes(), pagos=obtenerRangosLugar(lugarActual); pagos.push(p); cortes[lugarActual]=pagos;guardarCortes(cortes);
+  document.getElementById('inputDesdeCorte').value='';document.getElementById('inputHastaCorte').value='';
   cargarDatosLugar(lugarActual);
 }
-
-// Muestra u oculta la lista de días ya pagados (sin tocar los rangos guardados)
-function alternarVerPagados() {
-  mostrarPagados = !mostrarPagados;
-  renderizarListaPagados();
-  actualizarBarraPagado();
+function marcarPagadoRango() {
+  actualizarVistaCobro(false);if(document.getElementById('btnConfirmarPago').disabled)return;
+  const s=seleccionCobro(),recibido=centavos(document.getElementById('dineroRecibido').value),liquidado=Math.min(s.total,s.usar+recibido);
+  let restante=liquidado;const aplicaciones=[];const detalle=[];
+  for(const d of s.dias){const pendiente=pendienteEntrega(d),monto=Math.min(restante,pendiente);if(monto>0||(pendiente===0&&liquidado===s.total)){aplicaciones.push({id:d.id,monto});detalle.push({fecha:d.fecha,litros:d.litros,monto});restante-=monto;}}
+  if(!confirm('Registrar '+formatearMonto(recibido/100)+' recibidos. Restante en selección: '+formatearMonto((s.total-liquidado)/100)+' · Saldo a favor: '+formatearMonto((s.saldo+recibido-liquidado)/100)+'?'))return;
+  guardarOperacion({id:nuevoId(),fecha:document.getElementById('fechaPago').value,desde:s.desde,hasta:s.hasta,ids:aplicaciones.map(a=>a.id),aplicaciones,detalle,liquidado,recibido,tipo:liquidado<s.total?'abono':'pago',saldoPosterior:s.saldo+recibido-liquidado,deudaSeleccion:s.total-liquidado});
 }
-
-// Redibuja los "chips" de rangos marcados y el botón de ver/ocultar pagados
+function registrarAnticipo() {
+  actualizarVistaCobro(false);if(document.getElementById('btnAnticipo').disabled)return;
+  const recibido=centavos(document.getElementById('dineroRecibido').value);
+  if(!confirm('Guardar '+formatearMonto(recibido/100)+' como saldo a favor sin marcar entregas pagadas?'))return;
+  guardarOperacion({id:nuevoId(),fecha:document.getElementById('fechaPago').value,ids:[],aplicaciones:[],liquidado:0,recibido,tipo:'anticipo',saldoPosterior:saldoCredito(lugarActual)+recibido});
+}
+function quitarRangoPago(id) {
+  const cortes=obtenerCortes(), pagos=obtenerRangosLugar(lugarActual),p=pagos.find(x=>x.id===id&&!x.anulado);if(!p)return;
+  if(saldoCredito(lugarActual)-(p.recibido-p.liquidado)<0){alert('Este saldo a favor ya fue utilizado. Anula primero los pagos posteriores que lo consumieron.');return;}
+  if(!confirm('¿Anular este pago? Las entregas asociadas volverán a pendientes y se ajustará el saldo a favor.'))return;
+  respaldoProteccion('pago');p.anulado=true;cortes[lugarActual]=pagos;guardarCortes(cortes);cargarDatosLugar(lugarActual);
+}
+function alternarVerPagados() {mostrarPagados=!mostrarPagados;renderizarListaPagados();actualizarBarraPagado();}
 function actualizarBarraPagado() {
-  const contenedor = document.getElementById('listaRangosPagados');
-  const botonVer = document.getElementById('botonVerPagados');
-  if (!contenedor) return;
-
-  const rangos = lugarActual ? obtenerRangosLugar(lugarActual) : [];
-
-  if (!rangos.length) {
-    contenedor.innerHTML = '<span class="sin-marca">Sin marcas de pago</span>';
-    botonVer.style.display = 'none';
-    return;
-  }
-
-  // Se muestran ordenados por fecha "hasta", pero cada chip recuerda su
-  // índice real en el arreglo guardado para poder borrarse individualmente.
-  const conIndice = rangos.map((r, i) => ({ ...r, indice: i }));
-  conIndice.sort((a, b) => (a.hasta || '').localeCompare(b.hasta || ''));
-
-  contenedor.innerHTML = conIndice.map(r => {
-    const etiqueta = r.desde
-      ? formatearFecha(r.desde) + ' – ' + formatearFecha(r.hasta)
-      : 'hasta ' + formatearFecha(r.hasta);
-    const montoTexto = (r.monto !== undefined) ? ' · ' + formatearMonto(r.monto) : '';
-    return '<span class="chip-rango">' + etiqueta + montoTexto +
-      ' <button type="button" class="chip-quitar" onclick="quitarRangoPago(' + r.indice + ')" title="Quitar esta marca">✕</button></span>';
-  }).join('');
-
-  const cantidad = ultimosDiasPagados.length;
-  botonVer.style.display = 'inline-block';
-  botonVer.textContent = (mostrarPagados ? '▼ Ocultar pagados' : '▶ Ver pagados') + (cantidad ? ' (' + cantidad + ')' : '');
+  const boton=document.getElementById('botonVerPagados');
+  const n=obtenerRangosLugar(lugarActual).length;
+  boton.textContent=(mostrarPagados?'Ocultar historial':'Ver historial de pagos')+' ('+n+')';
 }
+
 
 function obtenerLugares() {
   return JSON.parse(localStorage.getItem('cdm_lugares')) || [];
@@ -1736,36 +1694,13 @@ function actualizarTituloLugar() {
 
 // Guarda en localStorage todas las filas de la tabla actual, asociadas al lugar dado
 function guardarDatosLugar(lugar) {
-  if (!lugar) return;
-  if (lugar === LUGAR_TEMPORAL) return; // Principal es solo de uso momentáneo, no se guarda
+  if (!lugar || lugar===LUGAR_TEMPORAL || lugar!==lugarActual) return;
+  const datos=extraerDatosDeTabla().concat(ultimosDiasPagados);
+  const anteriores=leerEntregas(lugar),byId=new Map(anteriores.map(d=>[d.id,d]));
+  for(const d of datos){const old=byId.get(d.id);const nueva=!!d.fecha&&Number(d.litros)>0&&(!old?.fecha||Number(old.litros)<=0||old.fecha!==d.fecha);if(nueva){const iguales=datos.filter(x=>x.id!==d.id&&x.fecha===d.fecha&&Number(x.litros)>0);if(iguales.length&&!confirm('Ya hay entregas en '+lugar+' el '+formatearFecha(d.fecha)+': '+iguales.map(x=>x.litros+' L'+(x.registradoPor?' ('+x.registradoPor+')':'')).join(', ')+'. ¿Guardar como otra entrega?')){renderizarTabla(ordenarDatos(anteriores));return;}if(!d.origen){d.origen='Web';d.registradoPor=typeof v4Actor==='function'?v4Actor():'Web';d.registradoEn=new Date().toISOString();}}}
+  guardarClave('cdm_datos_'+lugar,JSON.stringify(datos));
+  for(const f of document.querySelectorAll('#tablaDias tr[data-id]')){const d=datos.find(x=>x.id===f.dataset.id);if(d)f._original=d;}
 
-  const filas = document.querySelectorAll('#tablaDias tr');
-  const datos = [];
-
-  filas.forEach(fila => {
-    if (fila.classList.contains('separador-mes')) return;
-
-    const inputFecha = fila.querySelector('input[type="date"]');
-    const inputLitros = fila.querySelector('.litros');
-    const inputDinero = fila.querySelector('.valor');
-
-    if (inputFecha && inputLitros && inputDinero) {
-      datos.push({
-        fecha: inputFecha.value,
-        litros: inputLitros.value,
-        dinero: inputDinero.value,
-        precio: inputDinero.getAttribute('data-precio') || '0.60'
-      });
-    }
-  });
-
-  // Los días ya pagados no están en la tabla (viven solo en la lista de la
-  // barra de pago), así que hay que sumarlos acá para no perderlos al guardar.
-  if (lugar === lugarActual) {
-    datos.push(...ultimosDiasPagados);
-  }
-
-  guardarClave('cdm_datos_' + lugar, JSON.stringify(datos));
 }
 
 // Reconstruye la tabla a partir de lo guardado para el lugar indicado
@@ -1785,13 +1720,16 @@ function cargarDatosLugar(lugar) {
     return;
   }
 
-  const datos = JSON.parse(localStorage.getItem('cdm_datos_' + lugar)) || [];
+  migrarLugar(lugar);
+  const datos = leerEntregas(lugar);
   renderizarTabla(ordenarDatos(datos));
 }
 
 function cambiarLugar(nombre) {
   lugarActual = nombre;
+  limpiarFiltros();document.getElementById("buscarPago").value="";document.getElementById("estadoPago").value="todos";
   mostrarPagados = false; // al entrar a un lugar, arranca ocultando lo ya pagado
+  document.getElementById('inputDesdeCorte').value='';document.getElementById('inputHastaCorte').value='';document.getElementById('fechaPago').value=hoyLocal();
   guardarClave('cdm_lugarActual', lugarActual);
   cargarDatosLugar(lugarActual);
   actualizarTituloLugar();
@@ -1803,6 +1741,7 @@ function crearLugar() {
   if (!nombre) return;
   const nombreLimpio = nombre.trim();
   if (!nombreLimpio) return;
+  if(nombreLimpio===LUGAR_TEMPORAL){alert('Ese nombre está reservado para Cálculo rápido.');return;}
 
   let lugares = obtenerLugares();
   if (lugares.includes(nombreLimpio)) {
@@ -1825,6 +1764,7 @@ function editarLugar(nombreViejo) {
 
   const limpio = nombreNuevo.trim();
   if (!limpio || limpio === nombreViejo) return;
+  if(limpio===LUGAR_TEMPORAL){alert('Ese nombre está reservado para Cálculo rápido.');return;}
 
   let lugares = obtenerLugares();
   if (lugares.includes(limpio)) {
@@ -1887,6 +1827,7 @@ function eliminarLugar(nombre) {
   }
   if (!confirm('¿Eliminar el lugar "' + nombre + '" y todos sus datos guardados? Esta acción no se puede deshacer.')) return;
 
+  respaldoProteccion('pago');
   borrarClave('cdm_datos_' + nombre);
 
   const colores = obtenerColores();
@@ -1916,8 +1857,9 @@ function eliminarLugar(nombre) {
 
 // Vacía todos los registros del lugar actual para volver a empezar de cero
 function limpiarLugarActual() {
-  if (!confirm('¿Vaciar todos los registros de "' + lugarActual + '"? Podrás volver a empezar desde cero.')) return;
+  if (!confirm('¿Vaciar TODAS las entregas, los pagos y el saldo a favor de "' + lugarActual + '"? Se creará un respaldo antes de borrar.')) return;
 
+  respaldoProteccion('pago');
   document.getElementById('tablaDias').innerHTML = '';
   mesesConSeparador = [];
   borrarClave('cdm_datos_' + lugarActual);
@@ -1938,7 +1880,7 @@ function limpiarLugarActual() {
 // y recalcula automáticamente el dinero de las filas que ya tenían litros cargados.
 function guardarPrecioGlobal() {
   guardarPrecioLugarActual();
-  recalcularTodasLasFilas();
+  // El precio global se usa solo para nuevas entregas. Las anteriores conservan su tarifa.
 }
 
 // Muestra el menú inicial (sin tabla, sin precio, solo los botones básicos)
@@ -2001,13 +1943,26 @@ function obtenerSnapshotDatos() {
   const snapshot = {};
   for (let i = 0; i < localStorage.length; i++) {
     const clave = localStorage.key(i);
-    if (clave.startsWith('cdm_') && !clave.startsWith('cdm_backup_auto_') && clave !== 'cdm_ultimoBackupAuto') {
+    if (clave.startsWith('cdm_') && !clave.startsWith('cdm_backup_auto_') && clave !== 'cdm_ultimoBackupAuto' && clave !== 'cdm_v4_audit') {
       snapshot[clave] = localStorage.getItem(clave);
     }
   }
   return snapshot;
 }
 
+function respaldoProteccion(motivo) {
+  if(motivo==='migracion' && localStorage.getItem('cdm_backup_auto_migracion')) return;
+  const clave='cdm_backup_auto_'+(motivo==='migracion'?'migracion':motivo+'_'+new Date().toISOString().replace(/[:.]/g,'-'));
+  guardarClave(clave,JSON.stringify(obtenerSnapshotDatos()));
+  const limite=motivo==='pago'?5:motivo==='migracion'?1:3;
+  if(motivo!=='migracion') {const claves=Object.keys(localStorage).filter(c=>c.startsWith('cdm_backup_auto_'+motivo+'_')).sort();claves.slice(0,-limite).forEach(borrarClave);}
+}
+function etiquetaBackup(clave) {
+  const parte=clave.replace('cdm_backup_auto_','');
+  if(parte==='migracion')return 'Antes de migrar pagos';
+  if(parte.includes('_')) {const [tipo,fecha]=parte.split('_');return (tipo==='pago'?'Antes de pago':tipo==='sincronizacion'?'Antes de sincronizar':'Antes de actualizar')+' · '+formatearFecha(fecha.slice(0,10))+' '+fecha.slice(11,16).replace('-',':')+' UTC';}
+  return formatearFecha(parte);
+}
 function listaClavesBackupAuto() {
   return Object.keys(localStorage).filter(c => c.startsWith('cdm_backup_auto_')).sort();
 }
@@ -2032,7 +1987,7 @@ async function revisarBackupAutomatico() {
     localStorage.setItem('cdm_ultimoBackupAuto', String(ahora));
 
     // Mantiene solo los últimos N backups, borra los más viejos
-    const claves = listaClavesBackupAuto();
+    const claves = listaClavesBackupAuto().filter(c=>/^cdm_backup_auto_\d{4}-\d{2}-\d{2}$/.test(c));
     if (claves.length > CANTIDAD_BACKUPS_AUTO) {
       claves.slice(0, claves.length - CANTIDAD_BACKUPS_AUTO).forEach(c => borrarClave(c));
     }
@@ -2058,7 +2013,7 @@ function renderPanelBackupsAuto() {
   }
 
   contenedor.innerHTML = claves.map(clave => {
-    const fecha = formatearFecha(clave.replace('cdm_backup_auto_', ''));
+    const fecha = etiquetaBackup(clave);
     return '<div class="item-backup-auto"><span>' + fecha + '</span>' +
       '<span class="acciones-backup">' +
       '<button class="btn-descargar-backup" onclick="descargarBackupAuto(\'' + clave + '\')">Descargar</button>' +
@@ -2080,7 +2035,7 @@ function descargarBackupAuto(clave) {
 }
 
 function restaurarBackupAuto(clave) {
-  const fecha = formatearFecha(clave.replace('cdm_backup_auto_', ''));
+  const fecha = etiquetaBackup(clave);
   if (!confirm('Esto va a reemplazar todos los datos actuales por el backup automático del ' + fecha + '. ¿Continuar?')) return;
 
   const contenido = localStorage.getItem(clave);
@@ -2089,12 +2044,13 @@ function restaurarBackupAuto(clave) {
   try {
     const snapshot = JSON.parse(contenido);
 
+    respaldoProteccion('actualizacion');
     // Limpia las claves cdm_* actuales (menos los backups automáticos) antes de restaurar
     Object.keys(localStorage)
       .filter(c => c.startsWith('cdm_') && !c.startsWith('cdm_backup_auto_') && c !== 'cdm_ultimoBackupAuto')
       .forEach(c => borrarClave(c));
 
-    Object.keys(snapshot).forEach(c => guardarClave(c, snapshot[c]));
+    Object.keys(snapshot).filter(c=>c!=='cdm_v4_audit').forEach(c => guardarClave(c, snapshot[c]));
 
     alert('Backup restaurado correctamente.');
     alternarPanelBackups();
@@ -2147,20 +2103,37 @@ function combinarDatos(respaldo) {
   lugaresImportados.forEach(l => { if (!lugaresFinal.includes(l)) lugaresFinal.push(l); });
   guardarListaLugares(lugaresFinal);
 
+  const pagosImportados = respaldo.cdm_cortes ? JSON.parse(respaldo.cdm_cortes) : {};
   lugaresImportados.forEach(lugar => {
-    const claveDatos = 'cdm_datos_' + lugar;
-    const datosImportados = respaldo[claveDatos] ? JSON.parse(respaldo[claveDatos]) : [];
-    const datosLocales = JSON.parse(localStorage.getItem(claveDatos)) || [];
-    const fechasLocales = new Set(datosLocales.map(d => d.fecha));
-
-    datosImportados.forEach(dia => {
-      if (dia.fecha && !fechasLocales.has(dia.fecha)) {
-        datosLocales.push(dia);
-        fechasLocales.add(dia.fecha);
-      }
+    migrarLugar(lugar);
+    const claveDatos='cdm_datos_'+lugar;
+    const datosImportados=asignarIds(respaldo[claveDatos]?JSON.parse(respaldo[claveDatos]):[]);
+    const datosLocales=asignarIds(leerEntregas(lugar));
+    const idsMap=new Map();
+    const usadosLocales=new Set();
+    datosImportados.forEach(d=>{
+      let existente=datosLocales.find(x=>x.id===d.id);
+      if(!existente && d.id.startsWith('legacy:')) existente=datosLocales.find(x=>!usadosLocales.has(x.id)&&x.fecha===d.fecha&&String(x.litros)===String(d.litros)&&centavos(x.dinero)===centavos(d.dinero));
+      if(existente){idsMap.set(d.id,existente.id);usadosLocales.add(existente.id);}
+      else {datosLocales.push(d);idsMap.set(d.id,d.id);usadosLocales.add(d.id);}
     });
-
-    guardarClave(claveDatos, JSON.stringify(datosLocales));
+    const locales=obtenerRangosLugar(lugar);
+    const importados=convertirPagos(pagosImportados[lugar],datosImportados);
+    importados.forEach(p=>{
+      const ids=p.ids.map(id=>idsMap.get(id)||id);
+      const igual=locales.find(x=>x.id===p.id);
+      if(igual){if(p.anulado)igual.anulado=true;return;}
+      if(p.anulado){locales.push({...p,ids,...(Array.isArray(p.aplicaciones)?{aplicaciones:p.aplicaciones.map(a=>({...a,id:idsMap.get(a.id)||a.id}))}:{})});return;}
+      const aplicaciones=Array.isArray(p.aplicaciones)?p.aplicaciones.map(a=>({...a,id:idsMap.get(a.id)||a.id})):undefined;
+      const candidato={...p,ids,...(aplicaciones?{aplicaciones}:{})};
+      const acumulados=mapaDePagos(locales,datosLocales);
+      if(ids.some(id=>{const d=datosLocales.find(x=>x.id===id);return !d||(acumulados.get(id)||0)+importeOperacion(candidato,d)>centavos(d.dinero);})) {throw Error('Pago importado incompatible: '+p.id);}
+      locales.push(candidato);
+    });
+    // No aceptar una combinación que consuma más crédito del que existe.
+    if(locales.filter(p=>!p.anulado).reduce((a,p)=>a+p.recibido-p.liquidado,0)<0) throw Error('El respaldo tiene operaciones de crédito incompatibles');
+    guardarClave(claveDatos,JSON.stringify(datosLocales));
+    if(locales.length) {const actual=obtenerCortes();actual[lugar]=locales;guardarCortes(actual);}
   });
 
   if (respaldo['cdm_colores']) {
@@ -2181,20 +2154,6 @@ function combinarDatos(respaldo) {
     guardarPrecios(preciosLocales);
   }
 
-  if (respaldo['cdm_cortes']) {
-    const cortesImportados = JSON.parse(respaldo['cdm_cortes']);
-    const cortesLocales = obtenerCortes();
-    Object.keys(cortesImportados).forEach(lugar => {
-      const rangosImportados = normalizarRangosValor(cortesImportados[lugar]);
-      const rangosLocales = normalizarRangosValor(cortesLocales[lugar]);
-      rangosImportados.forEach(r => {
-        const yaExiste = rangosLocales.some(rl => rl.desde === r.desde && rl.hasta === r.hasta);
-        if (!yaExiste) rangosLocales.push(r);
-      });
-      if (rangosLocales.length) cortesLocales[lugar] = rangosLocales;
-    });
-    guardarCortes(cortesLocales);
-  }
 }
 
 // Lee el archivo elegido y lo combina con lo que ya tenés (no borra nada existente)
@@ -2211,6 +2170,7 @@ function importarDatos(event) {
   lector.onload = function(e) {
     try {
       const respaldo = JSON.parse(e.target.result);
+      respaldoProteccion('actualizacion');
       combinarDatos(respaldo);
 
       alert('Datos combinados correctamente.');
@@ -2230,6 +2190,9 @@ function importarDatos(event) {
 async function actualizarApp() {
   if (!confirm('Esto va a buscar la última versión de la app. Tus datos guardados (lugares, precios, registros) NO se van a borrar. ¿Continuar?')) return;
 
+  respaldoProteccion('actualizacion');
+  await sincronizarPendientes();
+  if(hayPendientes()){alert('La actualización se detuvo porque aún hay cambios pendientes. Exporta una copia y vuelve a intentar cuando estén sincronizados.');return;}
   try {
     if ('serviceWorker' in navigator) {
       const registros = await navigator.serviceWorker.getRegistrations();
@@ -2247,9 +2210,29 @@ async function actualizarApp() {
   location.reload();
 }
 
+function importeOperacion(p,d){if(Array.isArray(p.aplicaciones))return p.aplicaciones.filter(a=>a.id===d.id).reduce((n,a)=>n+a.monto,0);return p.ids.includes(d.id)?centavos(d.dinero):0;}
+function mapaDePagos(pagos,datos){const m=new Map(),porId=new Map(datos.map(d=>[d.id,d]));for(const p of pagos){if(p.anulado)continue;for(const id of p.ids){const d=porId.get(id);if(d)m.set(id,(m.get(id)||0)+importeOperacion(p,d));}}return m;}
+function mapaAplicado(lugar,datos=asignarIds(leerEntregas(lugar))){return mapaDePagos(obtenerRangosLugar(lugar),datos);}
+function importeAplicado(id){return mapaAplicado(lugarActual).get(id)||0;}
+function pendienteEntrega(d){return Math.max(0,centavos(d.dinero)-importeAplicado(d.id));}
+function editarPrecioFila(b){const f=b.closest('tr'),v=f.querySelector('.valor');if(importeAplicado(f.dataset.id)>0)return;const x=prompt('Precio por litro de esta entrega',v.dataset.precio);if(x===null)return;const t=x.trim().replace(',','.');if(!/^\d+(\.\d{1,2})?$/.test(t)||!Number.isFinite(Number(t))){alert('Introduce un precio válido de hasta dos decimales.');return;}v.dataset.precio=Number(t).toFixed(2);calcularDineroPorLitros(f.querySelector('.litros'));}
+function aplicarFiltros(){const q=document.getElementById('buscarEntrega').value.trim().toLowerCase(),desde=document.getElementById('filtroDesde').value,hasta=document.getElementById('filtroHasta').value,estado=document.getElementById('filtroEstado').value;let n=0,total=0,sep=null;for(const f of document.querySelectorAll('#tablaDias tr')){if(f.classList.contains('separador-mes')){sep=f;sep.hidden=true;continue;}const fecha=f.querySelector('[type=date]').value,l=f.querySelector('.litros').value,v=f.querySelector('.valor').value,a=importeAplicado(f.dataset.id);const texto=[fecha,formatearFecha(fecha),l,v,formatearMonto(v)].join(' ').toLowerCase();const mostrar=(!q||texto.includes(q))&&(!desde||fecha>=desde)&&(!hasta||fecha&&fecha<=hasta)&&(estado==='todos'||(estado==='parcial'?a>0:a===0));f.hidden=!mostrar;total++;if(mostrar){n++;if(sep)sep.hidden=false;}const b=f.querySelector('.precio-fila');if(b)b.textContent=formatearMonto(f.querySelector('.valor').dataset.precio)+'/L';}document.getElementById('infoFiltro').textContent=n+' de '+total+' entregas pendientes · Los filtros no cambian el cobro ni el informe.';}
+function limpiarFiltros(){for(const id of ['buscarEntrega','filtroDesde','filtroHasta'])document.getElementById(id).value='';document.getElementById('filtroEstado').value='todos';aplicarFiltros();}
+function filtrarPagos(){const q=document.getElementById('buscarPago').value.trim().toLowerCase(),estado=document.getElementById('estadoPago').value;for(const f of document.querySelectorAll('.historial-pago'))f.hidden=!(f.textContent.toLowerCase().includes(q)&&(estado==='todos'||(estado==='anulados'?f.dataset.anulado==='true':f.dataset.anulado==='false')));}
+let panelAbierto=false;
+function alternarPanelClientes(){panelAbierto=!panelAbierto;document.getElementById('panelClientes').hidden=!panelAbierto;document.getElementById('btnPanel').textContent=panelAbierto?'Volver a entregas':'Panel de clientes';if(panelAbierto){document.getElementById('vistaLugar').style.display='none';document.getElementById('menuInicial').style.display='none';renderPanelClientes();}else if(obtenerLugares().length)mostrarVistaLugar();else mostrarMenuInicial();}
+function renderPanelClientes(){const clientes=obtenerLugares().map(nombre=>{const datos=asignarIds(leerEntregas(nombre)),m=mapaAplicado(nombre,datos),bruto=datos.reduce((a,d)=>a+Math.max(0,centavos(d.dinero)-(m.get(d.id)||0)),0),credito=saldoCredito(nombre);return {nombre,deuda:Math.max(0,bruto-credito),credito:Math.max(0,credito-bruto),bruto};}).sort((a,b)=>b.deuda-a.deuda||a.nombre.localeCompare(b.nombre));document.getElementById('panelDeuda').textContent=formatearMonto(clientes.reduce((a,c)=>a+c.deuda,0)/100);document.getElementById('panelCredito').textContent=formatearMonto(clientes.reduce((a,c)=>a+c.credito,0)/100);document.getElementById('panelCantidad').textContent=clientes.length;const q=document.getElementById('buscarCliente').value.toLowerCase(),estado=document.getElementById('estadoCliente').value,lista=document.getElementById('listaClientes');lista.replaceChildren();for(const c of clientes){if(!c.nombre.toLowerCase().includes(q)||!(estado==='todos'||(estado==='deuda'?c.deuda>0:estado==='credito'?c.credito>0:!c.deuda&&!c.credito)))continue;const card=document.createElement('div');card.className='cliente-card';const nombre=document.createElement('strong');nombre.textContent=c.nombre;const resumen=document.createElement('small');resumen.textContent=c.deuda?'Por cobrar: '+formatearMonto(c.deuda/100):c.credito?'Saldo a favor neto: '+formatearMonto(c.credito/100):'Al día';const b=document.createElement('button');b.textContent='Abrir';b.onclick=()=>{alternarPanelClientes();cambiarLugar(c.nombre);};card.append(nombre,resumen,b);lista.append(card);}if(!lista.children.length)lista.textContent='No hay clientes que coincidan.';}
+function aplicarTema(){const oscuro=localStorage.getItem('cdm_tema_local')==='oscuro';document.body.classList.toggle('oscuro',oscuro);const b=document.getElementById('btnTema');b.textContent=oscuro?'☀':'☾';b.title=oscuro?'Activar modo claro':'Activar modo oscuro';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(oscuro));}
+function alternarTema(){localStorage.setItem('cdm_tema_local',document.body.classList.contains('oscuro')?'claro':'oscuro');aplicarTema();}
+function abrirRecibo(p){const datos=asignarIds(leerEntregas(lugarActual));const detalle=p.detalle||datos.filter(d=>p.ids.includes(d.id)).map(d=>({fecha:d.fecha,litros:d.litros,monto:importeOperacion(p,d)}));const lineas=['RECIBO DE PAGO'+(p.anulado?' · ANULADO':''),'Cliente: '+lugarActual,(p.legacy?'Fin del corte: ':'Fecha: ')+formatearFecha(p.fecha||''),'Referencia: '+p.id,'Método: '+(p.metodo||'Sin especificar'),'',...detalle.map(d=>formatearFecha(d.fecha)+' · '+d.litros+' L · '+formatearMonto(d.monto/100)),'',(p.legacy?'Importe histórico: ':'Dinero recibido: ')+textoImportePago(p),(p.legacy?'Aplicado a entregas conservadas: ':'Aplicado a entregas: ')+formatearMonto(p.liquidado/100)];if(p.liquidado>p.recibido)lineas.push('Saldo a favor utilizado: '+formatearMonto((p.liquidado-p.recibido)/100));if(p.recibido>p.liquidado)lineas.push('Saldo a favor generado: '+formatearMonto((p.recibido-p.liquidado)/100));if(p.saldoPosterior!==undefined)lineas.push('Saldo a favor después del pago: '+formatearMonto(p.saldoPosterior/100));if(p.deudaSeleccion!==undefined)lineas.push('Pendiente de las entregas seleccionadas: '+formatearMonto(p.deudaSeleccion/100));if(p.legacy)lineas.push('Registro migrado; fecha real de pago desconocida.');lineas.push('','Comprobante interno de cobro (no factura fiscal).');document.getElementById('textoRecibo').textContent=lineas.join('\n');document.getElementById('reciboDialog').showModal();}
+async function copiarRecibo(){const t=document.getElementById('textoRecibo');try{await navigator.clipboard.writeText(t.textContent);alert('Recibo copiado.');}catch{const r=document.createRange();r.selectNodeContents(t);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);alert('Seleccioné el recibo para que puedas copiarlo.');}}
+async function compartirRecibo(){const texto=document.getElementById('textoRecibo').textContent;if(navigator.share){try{await navigator.share({title:'Recibo de pago',text:texto});}catch(e){if(e.name!=='AbortError')alert('No se pudo compartir; puedes copiar el recibo.');}}else window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank','noopener,noreferrer');}
+
 document.addEventListener('DOMContentLoaded', async () => {
+  aplicarTema();
   await sincronizarDesdeNube();
   inicializarApp();
+  v4Ir('inicio');
   revisarBackupAutomatico(); // corre en segundo plano, no bloquea el arranque
 });
 
@@ -2261,6 +2244,52 @@ if ('serviceWorker' in navigator) {
       .catch((err) => console.warn('Error al registrar el Service Worker', err));
   });
 }
+
+</script>
+<script id="logica-v4">
+'use strict';
+const $4=id=>document.getElementById(id), v4Read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},v4Write=(k,v)=>guardarClave(k,JSON.stringify(v)),v4Money=n=>formatearMonto(n/100),v4Actor=()=>localStorage.getItem('__cdm_actor__')||'Web (sin nombre)',v4Date=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+let v4View='inicio',v4Saving=false;
+function v4Row(root,title,sub,value,action,label='Abrir'){const r=document.createElement('div');r.className='v4-row';const t=document.createElement('div'),b=document.createElement('strong'),s=document.createElement('small');b.textContent=title;s.textContent=sub;t.append(b,s);r.append(t);if(value){const v=document.createElement('strong');v.textContent=value;r.append(v)}if(action){const v=document.createElement('button');v.textContent=label;v.onclick=action;r.append(v)}root.append(r);return r}
+function v4Empty(el,msg){if(!el.children.length)el.textContent=msg}
+function v4Open(l){v4Ir('cuenta');cambiarLugar(l)}
+function v4NuevoLugarInicio(){const antes=obtenerLugares().length;crearLugar();if(obtenerLugares().length>antes)v4Ir('cuenta');else v4Render()}
+function v4LugaresInicio(){const root=$4('v4LugaresInicio');root.replaceChildren();const lugares=obtenerLugares(),colores=obtenerColores();for(const l of lugares){const b=document.createElement('button');b.type='button';b.className='v4-place-button';const dot=document.createElement('span');dot.className='v4-place-dot';dot.setAttribute('aria-hidden','true');if(/^#[0-9a-f]{6}$/i.test(colores[l]||''))dot.style.backgroundColor=colores[l];const n=document.createElement('span');n.className='v4-place-name';n.textContent=l;const arrow=document.createElement('span');arrow.className='v4-chevron';arrow.setAttribute('aria-hidden','true');arrow.textContent='›';b.append(dot,n,arrow);b.onclick=()=>v4Open(l);root.append(b)}v4Empty(root,'Todavía no hay lugares. Añade uno para comenzar.')}
+function v4Ir(view){v4View=view;panelAbierto=view==='clientes';document.querySelectorAll('.v4-section').forEach(e=>e.hidden=e.id!==(view==='clientes'?'panelClientes':'v4-'+view));$4('vistaLugar').style.display=view==='cuenta'&&obtenerLugares().length?'block':'none';$4('menuInicial').style.display=view==='cuenta'&&!obtenerLugares().length?'block':'none';document.querySelectorAll('[data-v4]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.v4===(view==='cuenta'?'clientes':['gastos','papelera','recordatorios','actividad','ajustes','mas'].includes(view)?'mas':view))));if(view==='registro'&&!$4('v4Filas').children.length)v4Fila();v4Render();window.scrollTo(0,0);}
+alternarPanelClientes=()=>v4Ir(v4View==='clientes'?'cuenta':'clientes');
+const v4OldInit=inicializarApp;inicializarApp=function(){v4OldInit();v4Ir(v4View)};
+const v4OldShow=mostrarVistaLugar;mostrarVistaLugar=function(){v4OldShow();if(v4View!=='cuenta')$4('vistaLugar').style.display='none'};
+const v4OldMenu=mostrarMenuInicial;mostrarMenuInicial=function(){v4OldMenu();if(v4View!=='cuenta')$4('menuInicial').style.display='none'};
+const v4OldPanel=renderPanelClientes;renderPanelClientes=function(){v4OldPanel();for(const card of $4('listaClientes').children){const b=card.querySelector('button');if(b)b.onclick=()=>v4Open(card.querySelector('strong').textContent)}};
+function v4Accounts(){return obtenerLugares().map(l=>{const ds=asignarIds(leerEntregas(l)),m=mapaAplicado(l,ds),p=ds.filter(d=>d.fecha&&centavos(d.dinero)>(m.get(d.id)||0)).sort((a,b)=>a.fecha.localeCompare(b.fecha)),gross=ds.reduce((a,d)=>a+Math.max(0,centavos(d.dinero)-(m.get(d.id)||0)),0),net=Math.max(0,gross-saldoCredito(l)),old=p[0]?.fecha||'',age=old?Math.floor((Date.parse(v4Date())-Date.parse(old))/86400000):0;return {l,net,age,old}})}
+function v4Payments(date){return obtenerLugares().flatMap(l=>obtenerRangosLugar(l).filter(p=>!p.legacy&&!p.anulado&&p.fecha===date).map(p=>({...p,l})))}
+function v4Expenses(){return v4Read('cdm_v4_gastos',[])}function v4Closures(){return v4Read('cdm_v4_cierres',[])}
+const v4Methods=['efectivo','transferencia','otro','sin_especificar'];
+function v4Cash(date){const p=v4Payments(date),g=v4Expenses().filter(x=>!x.anulado&&x.fecha===date);return v4Methods.map(m=>({m,in:p.filter(x=>(x.metodo||'sin_especificar')===m).reduce((s,x)=>s+x.recibido,0),out:g.filter(x=>x.metodo===m).reduce((s,x)=>s+x.monto,0)}))}
+function v4Alerts(root,limit=Infinity){root.replaceChildren();const days=v4Read('cdm_v4_recordatorio',7);for(const a of v4Accounts().filter(a=>a.net>0&&a.age>=days).sort((a,b)=>b.age-a.age).slice(0,limit))v4Row(root,a.l,'Pendiente desde '+formatearFecha(a.old)+' · '+a.age+' días',v4Money(a.net),()=>v4Open(a.l));v4Empty(root,'Sin alertas de cobro.')}
+function v4Recent(){const r=$4('v4Reciente');r.replaceChildren();const events=obtenerLugares().flatMap(l=>[...leerEntregas(l).filter(d=>d.fecha&&Number(d.litros)>0).map(d=>({title:l,sub:d.litros+' L · '+(d.registradoPor||'Entrega'),date:d.registradoEn||d.fecha,value:v4Money(centavos(d.dinero))})),...obtenerRangosLugar(l).filter(p=>!p.anulado&&!p.legacy).map(p=>({title:l,sub:'Cobro · '+(p.metodo||'sin especificar'),date:p.registradoEn||p.fecha,value:'+'+v4Money(p.recibido)}))]).concat(v4Expenses().filter(g=>!g.anulado).map(g=>({title:g.detalle,sub:'Gasto · '+g.categoria,date:g.creado||g.fecha,value:'−'+v4Money(g.monto)})));for(const e of events.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4))v4Row(r,e.title,e.sub,e.value);v4Empty(r,'Sin actividad registrada.')}
+function v4Render(){if(v4View==='inicio'){v4LugaresInicio();const a=v4Accounts(),c=v4Cash(v4Date());$4('v4Fecha').textContent=new Intl.DateTimeFormat('es-EC',{dateStyle:'full',timeZone:'America/Guayaquil'}).format(new Date()).toUpperCase();$4('v4Deuda').textContent=v4Money(a.reduce((s,x)=>s+x.net,0));$4('v4ClientesPend').textContent=a.filter(x=>x.net>0).length+' clientes pendientes';$4('v4Cobrado').textContent=v4Money(c.reduce((s,x)=>s+x.in,0));$4('v4GastoHoy').textContent=v4Money(c.reduce((s,x)=>s+x.out,0));v4Alerts($4('v4Alertas'),3);v4Recent()}else if(v4View==='clientes')renderPanelClientes();else if(v4View==='recordatorios'){$4('v4Dias').value=v4Read('cdm_v4_recordatorio',7);v4Alerts($4('v4ListaAlertas'))}else if(v4View==='gastos')v4Gastos();else if(v4View==='caja')v4Caja();else if(v4View==='actividad')v4Actividad();else if(v4View==='papelera')v4Trash();else if(v4View==='ajustes')$4('v4Actor').value=localStorage.getItem('__cdm_actor__')||''}
+function v4GuardarActor(){localStorage.setItem('__cdm_actor__',$4('v4Actor').value.trim())}
+function v4GuardarDias(){const n=Number($4('v4Dias').value);if(!Number.isInteger(n)||n<1||n>365)return alert('Introduce entre 1 y 365 días.');v4Write('cdm_v4_recordatorio',n);v4Render()}
+function v4Fila(){const r=document.createElement('div');r.className='v4-form v4-lote';const l=document.createElement('label');l.textContent='Cliente';const sel=document.createElement('select');for(const c of obtenerLugares()){const opt=document.createElement('option');opt.value=c;opt.textContent=c;sel.append(opt)}l.append(sel);const ll=document.createElement('label');ll.textContent='Litros';const inp=document.createElement('input');inp.type='number';inp.min='0.001';inp.step='any';inp.inputMode='decimal';inp.placeholder='0';ll.append(inp);const b=document.createElement('button');b.type='button';b.className='v4-secondary';b.textContent='Quitar';b.onclick=()=>{r.remove();v4LoteTotal()};r.append(l,ll,b);r.addEventListener('input',v4LoteTotal);$4('v4Filas').append(r);v4LoteTotal()}
+function v4LoteTotal(){let n=0,m=0;for(const r of $4('v4Filas').children){const l=r.querySelector('select').value,q=Number(r.querySelector('input').value);if(l&&q>0){n+=q;m+=centavos(q*Number(obtenerPrecioLugar(l)))}}$4('v4LoteTotal').textContent='Total del lote: '+Number(n.toFixed(3))+' L · '+v4Money(m)}
+async function v4GuardarLote(){if(v4Saving)return;v4Saving=true;try{const date=$4('v4FechaLote').value;const rows=[...$4('v4Filas').children].map(r=>({l:r.querySelector('select').value,q:r.querySelector('input').value})).filter(x=>x.q!=='');if(!date||!rows.length||rows.some(x=>!obtenerLugares().includes(x.l)||!Number.isFinite(Number(x.q))||Number(x.q)<=0||Number(x.q)>100000))return alert('Comprueba cliente, fecha y litros positivos.');await refrescarNube(true);if(conflictoNube)return alert('Resuelve el conflicto antes de registrar nuevas entregas.');const batch=new Map();for(const {l,q} of rows){if(!obtenerLugares().includes(l))return alert('La lista de clientes cambió; revisa las filas.');const ds=batch.get(l)||asignarIds(leerEntregas(l)),same=ds.filter(d=>d.fecha===date&&Number(d.litros)>0);if(same.length&&!confirm(l+' ya tiene '+same.map(d=>d.litros+' L'+(d.registradoPor?' · '+d.registradoPor:'')).join(', ')+' el '+date+'. ¿Añadir otra entrega de '+q+' L?'))return;const price=Number(obtenerPrecioLugar(l));if(!Number.isFinite(price)||price<0)return alert('Precio inválido en '+l);ds.push({id:nuevoId(),fecha:date,litros:String(Number(q)),precio:price.toFixed(2),dinero:(centavos(Number(q)*price)/100).toFixed(2),origen:'Web',registradoPor:v4Actor(),registradoEn:new Date().toISOString()});batch.set(l,ds)}for(const [l,ds] of batch)v4Write('cdm_datos_'+l,ds);$4('v4Filas').replaceChildren();v4Fila();v4Render();alert('Entregas guardadas localmente. Revisa el estado de nube.')}finally{v4Saving=false}}
+const v4OldPay=guardarOperacion;guardarOperacion=function(p){p.metodo=$4('v4Metodo').value;p.registradoPor=v4Actor();p.origen='Web';p.registradoEn=new Date().toISOString();v4OldPay(p)};
+function v4AddTrash(l,d){if(!d||!d.fecha||!(Number(d.litros)>0))return;const t=v4Read('cdm_v4_papelera',[]);t.push({id:nuevoId(),l,entrega:d,fecha:new Date().toISOString(),actor:v4Actor()});v4Write('cdm_v4_papelera',t)}
+const v4OldDelete=eliminarFila;eliminarFila=function(b){const f=b.closest('tr'),d=extraerDatosDeTabla().find(x=>x.id===f.dataset.id);if(!d||importeAplicado(d.id)>0)return;if(!confirm('¿Mover esta entrega a la papelera?'))return;v4AddTrash(lugarActual,d);f.remove();calcularTotal();guardarDatosLugar(lugarActual)};
+function v4Trash(){const root=$4('v4Trash');root.replaceChildren();for(const t of v4Read('cdm_v4_papelera',[]).filter(t=>!t.restaurado).slice().reverse())v4Row(root,t.l,t.entrega.fecha+' · '+t.entrega.litros+' L · '+(t.actor||'WhatsApp'),v4Money(centavos(t.entrega.dinero)),()=>v4Restore(t.id),'Restaurar');v4Empty(root,'La papelera está vacía.')}
+function v4Restore(id){const ts=v4Read('cdm_v4_papelera',[]),t=ts.find(t=>t.id===id&&!t.restaurado);if(!t)return;if(!obtenerLugares().includes(t.l))return alert('El cliente ya no existe. Restáuralo desde un respaldo.');const ds=asignarIds(leerEntregas(t.l));if(ds.some(d=>d.id===t.entrega.id))return alert('La entrega ya existe.');if(ds.some(d=>d.fecha===t.entrega.fecha)&&!confirm('Hay otras entregas en esa fecha. ¿Restaurar igualmente?'))return;ds.push(t.entrega);t.restaurado=new Date().toISOString();v4Write('cdm_datos_'+t.l,ds);v4Write('cdm_v4_papelera',ts);v4Trash()}
+function v4Gasto(e){e.preventDefault();const monto=centavos($4('v4GMonto').value),fecha=$4('v4GFecha').value,detalle=$4('v4GDetalle').value.trim();if(!fecha||!detalle||monto<=0||!Number.isSafeInteger(monto))return;const g=v4Expenses();g.push({id:nuevoId(),fecha,detalle,categoria:$4('v4GCategoria').value,monto,metodo:$4('v4GMetodo').value,actor:v4Actor(),creado:new Date().toISOString()});v4Write('cdm_v4_gastos',g);$4('v4GDetalle').value='';$4('v4GMonto').value='';v4Gastos()}
+function v4Gastos(){const r=$4('v4Gastos');r.replaceChildren();for(const g of v4Expenses().slice().reverse())v4Row(r,g.detalle+(g.anulado?' · Anulado':''),g.fecha+' · '+g.categoria+' · '+g.metodo,v4Money(g.monto),g.anulado?null:()=>{if(!confirm('¿Anular este gasto?'))return;const gs=v4Expenses(),x=gs.find(x=>x.id===g.id);x.anulado=true;x.anuladoEn=new Date().toISOString();v4Write('cdm_v4_gastos',gs);v4Gastos()},'Anular');v4Empty(r,'No hay gastos registrados.')}
+function v4Caja(){const date=$4('v4CajaFecha').value,rows=v4Cash(date),root=$4('v4CajaResumen');root.replaceChildren();const tbl=document.createElement('table');const tr=tbl.insertRow();for(const x of ['Método','Entradas','Salidas','Neto']){const th=document.createElement('th');th.textContent=x;tr.append(th)}for(const x of rows){const t=tbl.insertRow();for(const v of [x.m.replace('_',' '),v4Money(x.in),v4Money(x.out),v4Money(x.in-x.out)])t.insertCell().textContent=v}root.append(tbl);const fondo=centavos($4('v4Fondo').value),expected=fondo+rows[0].in-rows[0].out,actual=centavos($4('v4Contado').value);$4('v4Diferencia').textContent='Efectivo esperado: '+v4Money(expected)+($4('v4Contado').value!==''?' · Diferencia: '+v4Money(actual-expected):'')+' · Los pagos antiguos sin fecha real y los métodos desconocidos no se cuentan como efectivo.';const list=$4('v4Cierres');list.replaceChildren();for(const c of v4Closures().slice().reverse()){const changed=JSON.stringify(c.movimientos)!==JSON.stringify(v4Cash(c.fecha));v4Row(list,c.fecha,`${c.actor} · ${changed?'Movimientos modificados: revisar':'Guardado'} · Esperado ${v4Money(c.esperado)}`,v4Money(c.contado-c.esperado))}v4Empty(list,'Sin cierres guardados.')}
+function v4Cerrar(e){e.preventDefault();const fecha=$4('v4CajaFecha').value,fondo=centavos($4('v4Fondo').value),contado=centavos($4('v4Contado').value);if(!fecha||$4('v4Contado').value===''||fondo<0||contado<0)return;const movimientos=v4Cash(fecha),esperado=fondo+movimientos[0].in-movimientos[0].out,cs=v4Closures();if(cs.some(c=>c.fecha===fecha)&&!confirm('Ya hay un cierre de esta fecha. ¿Guardar una revisión sin borrar el anterior?'))return;cs.push({id:nuevoId(),fecha,fondo,contado,esperado,movimientos,actor:v4Actor(),creado:new Date().toISOString()});v4Write('cdm_v4_cierres',cs);v4Caja()}
+function v4Actividad(){const r=$4('v4Audit'),q=$4('v4BuscarAudit').value.toLowerCase();r.replaceChildren();if(hayPendientes()){const p=document.createElement('p');p.className='v4-notice';p.textContent='Hay cambios locales pendientes de confirmar en la nube.';r.append(p)}for(const a of v4Read('cdm_v4_audit',[]).slice().reverse()){if(!JSON.stringify(a).toLowerCase().includes(q))continue;const d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('pre');s.textContent=a.accion+' · '+a.actor+' · '+new Date(a.fecha).toLocaleString('es-EC');p.textContent=JSON.stringify(a.cambios,null,2);d.append(s,p);r.append(d)}v4Empty(r,'Todavía no hay cambios sincronizados con la V4.')}
+const v4OldMark=marcarEstadoNube;marcarEstadoNube=function(s){v4OldMark(s);$4('v4EstadoTexto').textContent=conflictoNube?'Conflicto':({guardado:'Sincronizado',guardando:'Guardando',pendiente:'Pendiente',error:'Sin conexión'}[s]||'Nube')};
+const v4OldRefresh=refrescarNube;refrescarNube=async function(manual=false){await v4OldRefresh(manual);if(!document.activeElement?.matches('input,select,textarea')&&v4View!=='cuenta'&&v4View!=='registro')v4Render()};
+const v4OldUpdate=actualizarApp;actualizarApp=async function(){await sincronizarPendientes();if(hayPendientes()){alert('Actualización detenida: hay datos sin sincronizar. Exporta una copia y resuelve la conexión primero.');return}await v4OldUpdate()};
+const v4OldRestoreBackup=restaurarBackupAuto;restaurarBackupAuto=function(k){if(conflictoNube||hayPendientes()){alert('Sincroniza antes de restaurar.');return}v4OldRestoreBackup(k)};
+const v4OldCombine=combinarDatos;combinarDatos=function(b){v4OldCombine(b);for(const k of ['cdm_v4_gastos','cdm_v4_cierres','cdm_v4_papelera']){if(!b[k])continue;const old=v4Read(k,[]),imp=JSON.parse(b[k]);if(!Array.isArray(imp))throw Error('Respaldo inválido');const ids=new Set(old.map(x=>x.id));v4Write(k,old.concat(imp.filter(x=>x.id&&!ids.has(x.id))))}if(!localStorage.getItem('cdm_v4_recordatorio')&&b.cdm_v4_recordatorio)guardarClave('cdm_v4_recordatorio',b.cdm_v4_recordatorio)};
+$4('v4NubeSlot').append($4('estadoNube'));$4('v4BackupSlot').append(document.querySelector('.panel-exportar-importar'),$4('panelBackupsAuto'));for(const id of ['v4FechaLote','v4GFecha','v4CajaFecha'])$4(id).value=v4Date();
 
 </script>
 

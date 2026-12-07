@@ -1,64 +1,14 @@
-import { getStore } from "@netlify/blobs";
-
-// Esta función funciona como una pequeña "base de datos" en la nube.
-// Guarda cada clave (cdm_lugares, cdm_datos_Viche, etc.) como un registro
-// dentro de un "store" de Netlify Blobs llamado "cdm-datos".
-//
-// Rutas que atiende (todas bajo /api/datos):
-//   GET    /api/datos             -> devuelve TODAS las claves guardadas (para sincronizar al abrir la app)
-//   GET    /api/datos?key=X       -> devuelve solo la clave X
-//   POST   /api/datos  {key,value}-> guarda/actualiza una clave
-//   DELETE /api/datos?key=X       -> borra una clave
-
-export default async (req) => {
-  const store = getStore("cdm-datos");
-  const url = new URL(req.url);
-
-  const headersJSON = { "Content-Type": "application/json" };
-
-  try {
-    if (req.method === "GET") {
-      const key = url.searchParams.get("key");
-
-      if (key) {
-        const valor = await store.get(key);
-        return new Response(JSON.stringify({ key, value: valor }), { headers: headersJSON });
-      }
-
-      // Sin "key": devolvemos todo lo guardado, para que la app sincronice de una sola vez
-      const { blobs } = await store.list();
-      const resultado = {};
-      for (const b of blobs) {
-        resultado[b.key] = await store.get(b.key);
-      }
-      return new Response(JSON.stringify(resultado), { headers: headersJSON });
-    }
-
-    if (req.method === "POST") {
-      const { key, value } = await req.json();
-      if (!key) {
-        return new Response(JSON.stringify({ error: "Falta 'key'" }), { status: 400, headers: headersJSON });
-      }
-      await store.set(key, value ?? "");
-      return new Response(JSON.stringify({ ok: true }), { headers: headersJSON });
-    }
-
-    if (req.method === "DELETE") {
-      const key = url.searchParams.get("key");
-      if (!key) {
-        return new Response(JSON.stringify({ error: "Falta 'key'" }), { status: 400, headers: headersJSON });
-      }
-      await store.delete(key);
-      return new Response(JSON.stringify({ ok: true }), { headers: headersJSON });
-    }
-
-    return new Response(JSON.stringify({ error: "Método no soportado" }), { status: 405, headers: headersJSON });
-  } catch (err) {
-    console.error("Error en función datos:", err);
-    return new Response(JSON.stringify({ error: "Error interno" }), { status: 500, headers: headersJSON });
-  }
+import {load,transact} from '../lib/store.mjs';
+import {auth,json} from '../lib/security.mjs';
+import {validate} from '../lib/model.mjs';
+import {audit,validateV4} from '../lib/v4.mjs';
+export default async(req)=>{
+ if(!auth(req))return json({error:'Acceso no autorizado'},401);
+ try{
+ if(req.method==='GET'){const s=(await load()).data;const k=new URL(req.url).searchParams.get('key');return json(k?{key:k,value:s.data[k]??null}:s.data,200,{'X-CDM-Revision':String(s.rev)});}
+ if(req.method!=='POST')return json({error:'Actualiza la aplicación'},426);
+ const body=await req.json();if(!Number.isInteger(body.rev)||!Array.isArray(body.ops)||body.ops.length>300)return json({error:'Actualiza la aplicación; protocolo antiguo bloqueado'},426);
+ const result=await transact(s=>{if(s.rev!==body.rev)return {noWrite:true,status:409,rev:s.rev};const before=structuredClone(s.data);for(const op of body.ops){if(typeof op.key!=='string'||!/^cdm_[\w\W]{1,240}$/.test(op.key)||!['set','delete'].includes(op.tipo)||(op.tipo==='set'&&typeof op.valor!=='string'))return {noWrite:true,status:400};if(op.key==='cdm_v4_audit')continue;if(op.tipo==='set')s.data[op.key]=op.valor;else delete s.data[op.key];}try{validate(s.data);validateV4(s.data);}catch(e){return {noWrite:true,status:422,error:e.message};}s.rev++;const meta=audit(s.data,before,body.actor,'Web',Date.now(),s.rev);return {status:200,rev:s.rev,meta};});return json(result,result.status);
+ }catch(e){console.error('datos:',e.message);return json({error:'Error de almacenamiento'},503);}
 };
-
-export const config = {
-  path: "/api/datos",
-};
+export const config={path:'/api/datos'};
