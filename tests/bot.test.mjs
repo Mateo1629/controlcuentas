@@ -22,3 +22,74 @@ test('métodos de pago, caja y gastos confirmados',()=>{const s=make();run(s,'10
 test('gastos requieren permiso',()=>{const s=make();assert.match(run(s,'gasto 5 efectivo gasolina',{name:'Lectura',permissions:['consultas']}).reply,/No tienes permiso/);});
 test('papelera y auditoría conservan la entrega',()=>{const s=make();run(s,'4L tienda');const id=getAccount(s.data,'Tienda').ds[0].id;run(s,'deshacer último');run(s,'si');assert.equal(JSON.parse(s.data.cdm_v4_papelera)[0].entrega.id,id);assert.equal(JSON.parse(s.data.cdm_v4_audit).length,2);assert.ok(Object.keys(s.data).some(k=>k.startsWith('cdm_backup_auto_v4_')));});
 test('recordatorios respetan saldo a favor y antigüedad',()=>{const s=make();s.data.cdm_v4_recordatorio='7';s.data.cdm_datos_Tienda=JSON.stringify([{id:'a',fecha:'2026-11-20',litros:'10',dinero:'6.00',precio:'0.60'}]);assert.equal(reminders(s.data,now)[0].net,600);assert.match(run(s,'recordatorios').reply,/Tienda/);run(s,'anticipo 6 tienda');run(s,'si');assert.equal(reminders(s.data,now).length,0);});
+
+test('reconoce litros, lugar y fecha en distinto orden', () => {
+  for (const text of ['Panadería 2,5 litros ayer', 'Ayer 2,5L a PANADERIA.', 'entregué ayer 2,5 litros Panadería']) {
+    const s = make();
+    assert.match(run(s, text).reply, /Entrega registrada/);
+    const [row] = getAccount(s.data, 'Panadería').ds;
+    assert.equal(row.fecha, '2026-12-05');
+    assert.equal(Number(row.litros), 2.5);
+    assert.equal(row.dinero, '1.75');
+  }
+});
+
+test('una letra cambiada o invertida requiere confirmar la entrega', () => {
+  for (const text of ['2 litros Teinda', '2 litors Tienda', '2 liros Tiendaa']) {
+    const s = make();
+    assert.match(run(s, text).reply, /Tienda.*Responde SI/);
+    assert.equal(getAccount(s.data, 'Tienda').ds.length, 0);
+    assert.match(run(s, 'sí').reply, /Entrega registrada/);
+    assert.equal(getAccount(s.data, 'Tienda').gross, 120);
+  }
+});
+
+test('si hay clientes parecidos, exige elegir y conserva la detección de duplicados', () => {
+  const s = make();
+  s.data.cdm_lugares = '["Villa","Vilas"]';
+  assert.match(run(s, '2 litros Vila').reply, /1\. Villa\n2\. Vilas/);
+  assert.doesNotMatch(run(s, 'sí').reply, /registrada/);
+  assert.equal(s.rev, 0);
+  assert.match(run(s, '2').reply, /Entrega registrada/);
+  assert.match(run(s, '2 litros Vila').reply, /1\. Villa\n2\. Vilas/);
+  assert.match(run(s, '2').reply, /Ya hay entregas/);
+  assert.equal(getAccount(s.data, 'Vilas').ds.length, 1);
+});
+
+test('interpreta pagos en distinto orden y pide aprobación antes de guardarlos', () => {
+  const s = make();
+  run(s, '10 L Tienda');
+  assert.match(run(s, 'transferencia 2,35 dólares pagué a tienda').reply, /\$2\.35.*transferencia/);
+  assert.equal(getAccount(s.data, 'Tienda').ps.length, 0);
+  run(s, 'sí');
+  assert.equal(getAccount(s.data, 'Tienda').gross, 365);
+  assert.match(run(s, 'abno tienda $1').reply, /\$1\.00/);
+  assert.equal(getAccount(s.data, 'Tienda').ps.length, 1);
+  run(s, 'cancelar');
+  assert.equal(getAccount(s.data, 'Tienda').gross, 365);
+});
+
+test('tolera errores de escritura en consultas simples', () => {
+  const s = make();
+  run(s, '2 L Tienda');
+  assert.match(run(s, 'tienda cuetna').reply, /\$1\.20/);
+  assert.match(run(s, 'preico panadéria').reply, /\$0\.70\/L/);
+});
+
+test('rechaza montos mezclados, negaciones y fechas múltiples', () => {
+  const s = make();
+  for (const text of [
+    '2 litros tienda 3 litros pan',
+    '1.000,25 2 litros tienda',
+    'pago 2 litros tienda',
+    'pago 2,355 tienda',
+    'no registrar 2 litros tienda',
+    'tienda - 2 litros',
+    'ayer tienda 2 litros hoy',
+    'pagué 4 dólares 2 tienda',
+  ]) {
+    run(s, text);
+    assert.equal(s.rev, 0, text);
+    assert.deepEqual(s.sessions, {}, text);
+  }
+});
