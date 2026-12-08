@@ -16,7 +16,7 @@ No poner tokens en GitHub, index.html, un ZIP público o mensajes de chat. Gener
 
 | Variable | Valor |
 |---|---|
-| APP_ACCESS_TOKEN | Clave web obligatoria para leer o escribir en la nube. Configurar valores distintos para producción y para las pruebas. |
+| APP_ACCESS_TOKEN | Variable de servidor requerida por la comprobación de configuración del bot. |
 | WA_VERIFY_TOKEN | Secreto aleatorio distinto, elegido por ti, para verificar el webhook. |
 | WA_APP_SECRET | App Secret de Meta for Developers. |
 | WA_ACCESS_TOKEN | Token de acceso de Meta con permisos de mensajería para el número elegido. El temporal puede caducar; no se garantiza que el número de prueba permita un token permanente. |
@@ -33,7 +33,7 @@ Ejemplo ficticio de WA_USERS (sustituir los valores):
 
 Añadir hasta cinco destinatarios de prueba autorizados en Meta. `*` otorga todos los permisos del bot; `entregas` permite registrar y revertir entregas propias no pagadas, `consultas` permite consultar cuentas, `pagos` permite cobros y anticipos. Ejemplo WA_ALIASES: `{"Panadería Central":["pan","pana"]}`. Las abreviaturas se deben actualizar si se cambia el nombre de un lugar.
 
-La clave web compartida se conserva en sessionStorage. La API exige la clave incluso cuando WhatsApp está desactivado. Los datos locales ya guardados siguen accesibles desde el dispositivo.
+La web sincroniza mediante la API del mismo sitio. En un despliegue público, cualquier visitante puede leer y escribir mediante la API. El acceso de visitantes se administra en Netlify. El webhook conserva su verificación con Meta.
 
 ## Configuración en Meta
 

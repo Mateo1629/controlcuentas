@@ -1,9 +1,8 @@
 import {load,transact} from '../lib/store.mjs';
-import {auth,json} from '../lib/security.mjs';
+import {json} from '../lib/security.mjs';
 import {validate} from '../lib/model.mjs';
 import {audit,validateV4} from '../lib/v4.mjs';
 export default async(req)=>{
- if(!auth(req))return json({error:'Acceso no autorizado'},401);
  try{
  if(req.method==='GET'){const s=(await load()).data;const k=new URL(req.url).searchParams.get('key');return json(k?{key:k,value:s.data[k]??null}:s.data,200,{'X-CDM-Revision':String(s.rev)});}
  if(req.method!=='POST')return json({error:'Actualiza la aplicación'},426);
