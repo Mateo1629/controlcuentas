@@ -93,3 +93,95 @@ test('rechaza montos mezclados, negaciones y fechas múltiples', () => {
     assert.deepEqual(s.sessions, {}, text);
   }
 });
+
+test('cancela el duplicado pendiente y propone la nueva entrega del mismo mensaje', () => {
+  const s = make();
+  run(s, '2 L Tienda');
+  assert.match(run(s, '2 L Tienda').reply, /Ya hay entregas/);
+  const next = run(s, 'cancelar, dos litros a pan ayer');
+  assert.match(next.reply, /^Operación cancelada/);
+  assert.match(next.reply, /Panadería · 2026-12-05 · 2 L/);
+  assert.equal(s.rev, 1);
+  assert.match(run(s, 'NUEVA').reply, /responde SI/i);
+  run(s, 'sí');
+  assert.equal(getAccount(s.data, 'Tienda').ds.length, 1);
+  assert.equal(getAccount(s.data, 'Panadería').gross, 140);
+});
+
+test('corrige la propuesta sin editar la entrega existente', () => {
+  const s = make();
+  run(s, '2 L Tienda ayer');
+  run(s, '2 L Tienda ayer');
+  assert.match(run(s, 'eran tres litros, fue hoy').reply, /Tienda · 2026-12-06 · 3 L/);
+  assert.match(run(s, 'cambia a Panadería').reply, /Panadería · 2026-12-06 · 3 L · \$2\.10/);
+  assert.equal(s.rev, 1);
+  run(s, 'sí');
+  const [original] = getAccount(s.data, 'Tienda').ds;
+  assert.equal(original.fecha, '2026-12-05');
+  assert.equal(original.litros, '2');
+  assert.equal(getAccount(s.data, 'Panadería').gross, 210);
+});
+
+test('acepta las tres fechas del ejemplo en un solo mensaje y confirma como lote', () => {
+  const s = make();
+  const plan = run(s, 'En Tienda se entrega 1l el 27/11/2026, 2l 29/11/2026 1l 03/12/2026');
+  assert.match(plan.reply, /2026-11-27 · 1 L/);
+  assert.match(plan.reply, /2026-11-29 · 2 L/);
+  assert.match(plan.reply, /2026-12-03 · 1 L/);
+  assert.match(plan.reply, /Total \$2\.40/);
+  assert.equal(s.rev, 0);
+  const applied = run(s, 'si', user, '593111111111', 'confirm-lote');
+  assert.match(applied.reply, /Entregas registradas: 3/);
+  run(s, 'si', user, '593111111111', 'confirm-lote');
+  const rows = getAccount(s.data, 'Tienda').ds;
+  assert.equal(new Set(rows.map(row => row.id)).size, 3);
+  assert.equal(s.rev, 1);
+});
+
+test('acepta distintas cuentas y separa la coma decimal de los separadores', () => {
+  const s = make();
+  assert.match(run(s, 'dos litros y medio a Tienda y 1,5 litros a Panadería').reply, /Tienda.+2.5 L/);
+  run(s, 'si');
+  assert.equal(getAccount(s.data,'Tienda').gross,150);
+  assert.equal(getAccount(s.data,'Panadería').gross,105);
+});
+
+test('un lote con duplicados exige NUEVA y se actualiza si cambian precio o entregas', () => {
+  const s = make();
+  run(s, '2 L Tienda ayer');
+  assert.match(run(s, 'Tienda 1 L el 05/12/2026; 3 L el 06/12/2026').reply, /ya hay 2 L.+NUEVA/s);
+  assert.match(run(s, 'SI').reply, /responde NUEVA/i);
+  assert.equal(getAccount(s.data, 'Tienda').ds.length, 1);
+  s.data.cdm_precios = '{"Tienda":"0.80","Panadería":"0.70"}';
+  assert.match(run(s, 'NUEVA').reply, /Cambió un precio.*Total \$3\.20/s);
+  assert.equal(getAccount(s.data, 'Tienda').ds.length, 1);
+  run(s, 'NUEVA');
+  const rows = getAccount(s.data, 'Tienda').ds;
+  assert.deepEqual(rows.map(row => row.precio), ['0.60','0.80','0.80']);
+});
+
+test('rechaza el lote completo si una fecha o fila es inválida', () => {
+  for (const message of [
+    'Lote: Tienda 1 L el 27/11/2026; 2 L el 31/11/2026',
+    'Lote: Tienda 1 L el 27/11/2026; 2 L el 07/12/2026',
+    'Lote: Tienda 1 L el 27/11/2026; 2 L el 27/11/2026',
+    'Lote: Tienda 1 L el 27/11/2026; 2 L a SinCliente el 29/11/2026',
+  ]) {
+    const s=make();
+    run(s,message);
+    run(s,'si');
+    assert.equal(s.rev,0,message);
+    assert.deepEqual(s.sessions,{},message);
+  }
+});
+
+test('cancelar un lote o revocar permiso antes de confirmar evita cualquier escritura', () => {
+  const s = make();
+  run(s, 'Tienda 1 L el 27/11/2026; 2 L el 29/11/2026');
+  run(s, 'cancelar');
+  run(s, 'si');
+  assert.equal(s.rev, 0);
+  run(s, 'Tienda 1 L el 27/11/2026; 2 L el 29/11/2026');
+  assert.match(run(s, 'si', {name:'Ana',permissions:['consultas']}).reply, /No tienes permiso/);
+  assert.equal(s.rev, 0);
+});
