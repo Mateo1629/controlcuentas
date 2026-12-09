@@ -1,5 +1,6 @@
 import {parse,cents,money,norm,dateEC,uid,getAccount,accountText,validate} from './model.mjs';
 import {audit,validateV4,cash,reminders} from './v4.mjs';
+import {prepareGemini} from './gemini.mjs';
 const HELP='Comandos:\n4 litros tienda o tienda 4 litros\n4L tienda ayer\nTienda 1 L el 27/11/2026; 2 L el 29/11/2026\nCancelar, 2 litros a tienda ayer\nCorrige a 3 litros\nCuenta tienda o tienda cuenta\nInforme tienda\nPagó 25 tienda\nAnticipo 10 tienda\nEntregas de hoy\nDeudas\nDeshacer último\nRecordatorios\nCaja hoy\nGasto 5 efectivo gasolina\nPago 25 tienda transferencia\nLugares\nCancelar';
 const num=s=>Number(s.replace(',','.'));
 const clientKey = value => norm(value).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -187,7 +188,7 @@ function parseDeliveryCorrection(text, today, yesterday) {
 }
 const menu=(places)=>places.slice(0,40).map((l,i)=>`${i+1}. ${l}`).join('\n');
 const SESSION_MS=10*60*1000;
-export function handle(s,msg,user,aliases={},now=Date.now()){
+export function handle(s,msg,user,aliases={},now=Date.now(),assistant={}){
  const {data}=s;const from=msg.from;
  const text=msg.text?.body?.trim()||'';
  const message=text.split(/\r?\n/).map(norm).join('\n');
@@ -280,6 +281,28 @@ export function handle(s,msg,user,aliases={},now=Date.now()){
   const candidates=exact.length?exact:suggestions;
   return candidates.length===1?candidates[0]:null;
  }
+
+ function pendingDelivery(){
+  if(p?.kind==='duplicate')return {l:p.l,amount:p.amount,date:p.date};
+  if(p?.kind==='deliveryPlan'&&p.items.length===1)return p.items[0];
+  if(p?.kind==='place'&&p.command.action==='delivery'&&p.suggested){
+   return {l:p.options[0],amount:p.command.amount,date:p.command.date};
+  }
+  return null;
+ }
+
+ function assistDelivery(mode, item=null){
+  if((!assistant.probe&&!assistant.interpretation)||!can('entregas')||
+   ['pay','expense','undo'].includes(p?.kind))return null;
+  const input=prepareGemini(normalizeLiters(remaining),{mode,places,aliases,now});
+  if(!input)return null;
+  const ticket=uid(JSON.stringify([p??null,mode,input.fields]));
+  if(assistant.probe)return {noWrite:true,assistance:{ticket,input}};
+  if(assistant.interpretation.ticket!==ticket)return null;
+  const {l,amount,date}=assistant.interpretation.details;
+  const result=deliveryPlan([{l:l??item?.l,amount:amount??item?.amount,date:date??item?.date??today}]);
+  return {...result,reply:'Asistencia Gemini\n'+result.reply};
+ }
  function deliver(l,amount,date,force=false){if(!can('entregas'))return deny();const a=getAccount(data,l);const same=a.ds.filter(d=>d.fecha===date);if(same.length&&!force){set({kind:'duplicate',l,amount,date,seen:same.map(d=>d.id).sort()});return finish(`Ya hay entregas en ${l} el ${date}:\n${same.map(d=>`${d.litros} L${d.registradoPor?' · '+d.registradoPor:''}`).join('\n')}\n¿Es otra entrega? Responde NUEVA o CANCELAR. Para ajustar esta propuesta, escribe CORRIGE seguido de la cantidad, fecha o cliente.`);}const quote=pricing(l,amount);if(!quote)return finish('Precio inv\u00e1lido. Rev\u00edsalo en la p\u00e1gina.');if(!places.includes(l))return finish('Ese cliente ya no existe.');a.ds.push(deliveryRow({amount,date,...quote},'wa-'+uid(msg.id)));data['cdm_datos_'+l]=JSON.stringify(a.ds);clear();return finish(`✓ Entrega registrada: ${amount} L — ${l}\nImporte: ${money(quote.total)}\n${accountText(data,l)}`,true);}
  function pay(l,amount,advance=false,confirmed=false,expected=null,method='sin_especificar'){if(!can('pagos'))return deny();if(!places.includes(l))return finish('Cliente no disponible.');const a=getAccount(data,l);const received=cents(amount);const liquid=advance?0:Math.min(a.gross,a.credit+received);const fingerprint=JSON.stringify([a.ds,a.ps]);if(!confirmed||fingerprint!==expected){set({kind:'pay',l,amount,advance,fingerprint,method});return finish(`${confirmed?'La cuenta cambió. Revisa el nuevo importe.\n':''}${advance?'Anticipo':'Cobro'} — ${l}\nRecibido: ${money(received)} · ${method}\nAplicado: ${money(liquid)}\nPendiente: ${money(a.gross-liquid)}\nCrédito: ${money(a.credit+received-liquid)}\nResponde SI o CANCELAR.`);}let left=liquid;const applications=[],detail=[];for(const d of a.pending.filter(d=>d.fecha).sort((x,y)=>x.fecha.localeCompare(y.fecha)||x.id.localeCompare(y.id))){const m=Math.min(left,d.pending);if(m>0){applications.push({id:d.id,monto:m});detail.push({fecha:d.fecha,litros:d.litros,monto:m});left-=m;}}if(left!==0)return finish('Hay entregas sin fecha. Corrígelas en la web antes de cobrar.');const record={id:'wa-'+uid(msg.id),fecha:today,ids:applications.map(x=>x.id),aplicaciones:applications,detalle:detail,liquidado:liquid,recibido:received,metodo:method,tipo:advance?'anticipo':liquid<a.gross?'abono':'pago',saldoPosterior:a.credit+received-liquid,deudaSeleccion:a.gross-liquid,registradoPor:user.name,registradoPorId:uid(from),origen:'WhatsApp',registradoEn:new Date(now).toISOString()};a.ps.push(record);a.cuts[l]=a.ps;data.cdm_cortes=JSON.stringify(a.cuts);data['cdm_datos_'+l]=JSON.stringify(a.ds);clear();return finish(`✓ Pago registrado. Ref. ${record.id}\nRecibido: ${money(received)}\n${accountText(data,l)}`,true);}
  function execute(c,l){if(!places.includes(l))return finish('Cliente no disponible. Escribe LUGARES.');if(c.action==='delivery')return c.preview?deliveryPlan([{l,amount:c.amount,date:c.date}]):deliver(l,c.amount,c.date);if(c.action==='pay'||c.action==='advance')return pay(l,c.amount,c.action==='advance',false,null,c.method);if(!can('consultas'))return deny();clear();if(c.action==='price')return finish(l+': $'+(parse(data.cdm_precios,{})[l]??'0.60')+'/L');return finish(accountText(data,l,c.action==='report'));}
@@ -287,6 +310,10 @@ export function handle(s,msg,user,aliases={},now=Date.now()){
   const {exact,suggestions} = findPlaces(places,term,aliases);
   if (c.preview && (exact.length === 1 || (!exact.length && suggestions.length === 1))) return execute(c,(exact.length?exact:suggestions)[0]);
   if (exact.length === 1 && !c.correctedUnit) return execute(c,exact[0]);
+  if(c.action==='delivery'&&term&&!exact.length&&!suggestions.length){
+   const assistance=assistDelivery('delivery');
+   if(assistance)return assistance;
+  }
   if (c.action === 'delivery' && /\d/.test(term) && !exact.length) {
    return finish('Encontré varios números. Envía una entrega por mensaje e indica el cliente.');
   }
@@ -307,14 +334,11 @@ export function handle(s,msg,user,aliases={},now=Date.now()){
  const correction=parseDeliveryCorrection(q,today,yesterday);
  if(correction){
   if(!can('entregas'))return deny();
-  let item;
-  if(p?.kind==='duplicate')item=p;
-  if(p?.kind==='deliveryPlan'&&p.items.length===1)item=p.items[0];
-  if(p?.kind==='place'&&p.command.action==='delivery'&&p.suggested)item={...p.command,l:p.options[0]};
+  const item=pendingDelivery();
   if(!item)return finish('Para corregir una entrega aquí debe haber una sola entrega pendiente. Para cambiar un lote, cancélalo y escríbelo de nuevo.');
   if(correction.error)return finish(correction.error);
   const l=correction.term?deliveryClient(correction.term):item.l;
-  if(!l)return finish('No encontré un cliente único para «'+correction.term+'». Usa el nombre completo.');
+  if(!l)return assistDelivery('correction',item)??finish('No encontré un cliente único para «'+correction.term+'». Usa el nombre completo.');
   return deliveryPlan([{l,amount:correction.amount??item.amount,date:correction.statedDate?correction.date:item.date}]);
  }
  if(p?.kind==='duplicate'&&q==='nueva'){const current=getAccount(data,p.l).ds.filter(d=>d.fecha===p.date).map(d=>d.id).sort();return deliver(p.l,p.amount,p.date,JSON.stringify(current)===JSON.stringify(p.seen));}
@@ -356,8 +380,11 @@ export function handle(s,msg,user,aliases={},now=Date.now()){
   if(delivery&&cancellation)action.preview=true;
   return target(action,term);
  }
+ const pending=pendingDelivery();
+ const assisted=(pending&&assistDelivery('correction',pending))||assistDelivery('delivery');
+ if(assisted)return assisted;
  if (p?.kind === 'place') return finish('No encontré ese lugar. Elige de la lista o escribe CANCELAR.');
  if(cancellation)return finish('Escribe la nueva entrega. Ejemplo: 2 litros a tienda ayer.');
  if(p)return finish('Hay una operación pendiente. Responde a la confirmación o CANCELAR.');return finish(HELP);
 }
-export function applyMessage(s,msg,user,aliases,now){const key=uid(msg.id);if(s.events[key])return {reply:s.events[key].reply,key,already:s.events[key].sent===true,noWrite:true};const previous=Object.fromEntries(Object.entries(s.data).filter(([k])=>!k.startsWith('cdm_backup_auto_')));const out=handle(s,msg,user,aliases,now);if(out.changed){validate(s.data);validateV4(s.data);s.rev++;audit(s.data,previous,user.name,'WhatsApp',now,s.rev);const key='cdm_backup_auto_wa_'+new Date(now).toISOString().replace(/[:.]/g,'-')+'_'+s.rev;s.data[key]=JSON.stringify(previous);const backups=Object.keys(s.data).filter(k=>k.startsWith('cdm_backup_auto_wa_')).sort();for(const k of backups.slice(0,-4))delete s.data[k];}s.events[key]={reply:out.reply,from:msg.from,at:now,sent:false,changed:out.changed,actor:user.name};return {key,reply:out.reply,already:false};}
+export function applyMessage(s,msg,user,aliases,now,assistant){const key=uid(msg.id);if(s.events[key])return {reply:s.events[key].reply,key,already:s.events[key].sent===true,noWrite:true};const previous=Object.fromEntries(Object.entries(s.data).filter(([k])=>!k.startsWith('cdm_backup_auto_')));const out=handle(s,msg,user,aliases,now,assistant);if(out.noWrite)return out;if(out.changed){validate(s.data);validateV4(s.data);s.rev++;audit(s.data,previous,user.name,'WhatsApp',now,s.rev);const key='cdm_backup_auto_wa_'+new Date(now).toISOString().replace(/[:.]/g,'-')+'_'+s.rev;s.data[key]=JSON.stringify(previous);const backups=Object.keys(s.data).filter(k=>k.startsWith('cdm_backup_auto_wa_')).sort();for(const k of backups.slice(0,-4))delete s.data[k];}s.events[key]={reply:out.reply,from:msg.from,at:now,sent:false,changed:out.changed,actor:user.name};return {key,reply:out.reply,already:false};}
